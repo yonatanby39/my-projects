@@ -102,6 +102,10 @@ export function Settings({ voiceURI, soundOn, onChangeSound, onChangeVoice, onBa
         <p className="mt-1">אייפון (Safari): כפתור השיתוף ואז "הוסף למסך הבית".</p>
         <p className="mt-1">אחרי ההתקנה האפליקציה עובדת גם בלי אינטרנט. ההתקדמות נשמרת במכשיר הזה בלבד.</p>
       </section>
+
+      <p className="text-center text-xs text-slate-400" dir="ltr">
+        version {__BUILD_DATE__}
+      </p>
     </main>
   )
 }
