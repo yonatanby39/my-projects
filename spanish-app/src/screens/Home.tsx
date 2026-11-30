@@ -4,6 +4,8 @@ import { displaySpanish, wordsById } from '../lib/content'
 import { dueWordIds, stats, xpToday } from '../lib/progress'
 import type { AppState } from '../lib/storage'
 
+const WHATS_NEW_KEY = 'spanish-app:seen-interactive'
+
 interface Props {
   state: AppState
   today: string
@@ -27,6 +29,11 @@ export function Home({ state, today, newWordsAvailable, onStartLesson, onStartRe
   const s = stats(state, today)
   const due = dueWordIds(state, today).flatMap((id) => wordsById.get(id) ?? [])
   const [showDue, setShowDue] = useState(false)
+  const [showWhatsNew, setShowWhatsNew] = useState(() => localStorage.getItem(WHATS_NEW_KEY) === null)
+  const dismissWhatsNew = () => {
+    localStorage.setItem(WHATS_NEW_KEY, '1')
+    setShowWhatsNew(false)
+  }
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col gap-6 p-6">
@@ -46,6 +53,18 @@ export function Home({ state, today, newWordsAvailable, onStartLesson, onStartRe
           {s.practicedToday ? 'כל הכבוד, תרגלת היום! 🎉' : '10 עד 15 דקות של ספרדית ארגנטינאית בכל יום'}
         </p>
       </header>
+
+      {showWhatsNew && (
+        <section className="flex items-start justify-between gap-3 rounded-2xl border-2 border-violet-200 bg-violet-50 p-4">
+          <div>
+            <p className="font-bold text-violet-800">✨ חדש: שיעורים אינטראקטיביים</p>
+            <p className="mt-1 text-sm text-violet-700">התאמת זוגות, בניית משפטים, השלמת חסר, האזנה והכתבה.</p>
+          </div>
+          <button type="button" onClick={dismissWhatsNew} aria-label="סגירה" className="h-10 w-10 shrink-0 text-violet-500">
+            ✕
+          </button>
+        </section>
+      )}
 
       <section className="grid grid-cols-3 gap-3">
         <Stat value={s.streak} label="ימים ברצף 🔥" />

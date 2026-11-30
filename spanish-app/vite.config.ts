@@ -37,6 +37,9 @@ export default defineConfig({
       },
       workbox: {
         cleanupOutdatedCaches: true,
+        // Activate a new version right away instead of waiting for every tab / the installed app to close.
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,json}'],
       },
     }),
