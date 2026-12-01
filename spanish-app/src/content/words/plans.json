@@ -1,0 +1,122 @@
+[
+  {
+    "es": "¿qué vas a hacer?",
+    "he": "מה אתה הולך לעשות?",
+    "example": {
+      "es": "¿Qué vas a hacer esta noche?",
+      "he": "מה אתה הולך לעשות הלילה?"
+    }
+  },
+  {
+    "es": "voy a salir",
+    "he": "אני הולך לצאת",
+    "example": {
+      "es": "Voy a salir con unos amigos.",
+      "he": "אני הולך לצאת עם כמה חברים."
+    }
+  },
+  {
+    "es": "¿nos juntamos?",
+    "he": "ניפגש?",
+    "example": {
+      "es": "¿Nos juntamos el viernes a tomar algo?",
+      "he": "ניפגש ביום שישי לשתות משהו?"
+    }
+  },
+  {
+    "es": "¿te parece?",
+    "he": "מה דעתך? בסדר מבחינתך?",
+    "example": {
+      "es": "Vamos al cine mañana, ¿te parece?",
+      "he": "נלך מחר לקולנוע, מה דעתך?"
+    }
+  },
+  {
+    "es": "me parece bien",
+    "he": "נשמע לי טוב",
+    "example": {
+      "es": "—¿A las nueve? —Me parece bien.",
+      "he": "—בתשע? —נשמע לי טוב."
+    }
+  },
+  {
+    "es": "¿a qué hora quedamos?",
+    "he": "לאיזו שעה קבענו?",
+    "example": {
+      "es": "¿A qué hora quedamos en la plaza?",
+      "he": "לאיזו שעה קבענו בכיכר?"
+    }
+  },
+  {
+    "es": "quedamos",
+    "he": "קבענו, סגרנו",
+    "example": {
+      "es": "Quedamos a las ocho en la esquina.",
+      "he": "קבענו בשמונה בפינה."
+    }
+  },
+  {
+    "es": "tengo que trabajar",
+    "he": "אני צריך לעבוד",
+    "example": {
+      "es": "El sábado no puedo, tengo que trabajar.",
+      "he": "בשבת אני לא יכול, אני צריך לעבוד."
+    }
+  },
+  {
+    "es": "mejor otro día",
+    "he": "עדיף ביום אחר",
+    "example": {
+      "es": "Hoy estoy cansado, mejor otro día.",
+      "he": "היום אני עייף, עדיף ביום אחר."
+    }
+  },
+  {
+    "es": "¿te viene bien?",
+    "he": "מתאים לך?",
+    "example": {
+      "es": "¿Te viene bien el jueves a la tarde?",
+      "he": "מתאים לך ביום חמישי אחר הצהריים?"
+    }
+  },
+  {
+    "es": "estoy llegando",
+    "he": "אני כבר מגיע",
+    "example": {
+      "es": "Estoy llegando, ¡esperame!",
+      "he": "אני כבר מגיע, חכה לי!"
+    }
+  },
+  {
+    "es": "ya salgo",
+    "he": "אני כבר יוצא",
+    "example": {
+      "es": "Ya salgo, en diez minutos estoy.",
+      "he": "אני כבר יוצא, בעוד עשר דקות אני שם."
+    }
+  },
+  {
+    "es": "se me hizo tarde",
+    "he": "התאחרתי, נהיה לי מאוחר",
+    "example": {
+      "es": "Perdón, se me hizo tarde.",
+      "he": "סליחה, התאחרתי."
+    }
+  },
+  {
+    "es": "vamos a comer afuera",
+    "he": "בוא נאכל בחוץ",
+    "example": {
+      "es": "Esta noche vamos a comer afuera.",
+      "he": "הערב אנחנו אוכלים בחוץ."
+    }
+  },
+  {
+    "es": "¿te sumás?",
+    "he": "מצטרף?",
+    "example": {
+      "es": "Vamos a la cancha, ¿te sumás?",
+      "he": "אנחנו הולכים למגרש, מצטרף?"
+    }
+  }
+]

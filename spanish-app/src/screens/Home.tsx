@@ -1,19 +1,20 @@
 import { useState } from 'react'
 import { Es } from '../components/Es'
-import { displaySpanish, wordsById } from '../lib/content'
+import { displaySpanish, topics, words, wordsById } from '../lib/content'
+import { Path } from '../components/Path'
 import { Strengths } from '../components/Strengths'
+import { buildPath } from '../lib/path'
 import { weakWordIds } from '../lib/adaptive'
 import { type Conversation, conversations, recommendedConversation } from '../lib/conversation'
 import { dueWordIds, stats, xpToday } from '../lib/progress'
 import type { AppState } from '../lib/storage'
 
-const WHATS_NEW_KEY = 'spanish-app:seen-v3'
+const WHATS_NEW_KEY = 'spanish-app:seen-v4'
 
 interface Props {
   state: AppState
   today: string
-  newWordsAvailable: number
-  onStartLesson: () => void
+  onStartLesson: (topicId: string) => void
   onStartReview: () => void
   onStartConjugation: () => void
   onStartPractice: () => void
@@ -30,7 +31,7 @@ function Stat({ value, label }: { value: number; label: string }) {
   )
 }
 
-export function Home({ state, today, newWordsAvailable, onStartLesson, onStartReview, onStartConjugation, onStartPractice, onStartChat, onOpenSettings }: Props) {
+export function Home({ state, today, onStartLesson, onStartReview, onStartConjugation, onStartPractice, onStartChat, onOpenSettings }: Props) {
   const s = stats(state, today)
   const due = dueWordIds(state, today).flatMap((id) => wordsById.get(id) ?? [])
   const [showDue, setShowDue] = useState(false)
@@ -62,8 +63,8 @@ export function Home({ state, today, newWordsAvailable, onStartLesson, onStartRe
       {showWhatsNew && (
         <section className="flex items-start justify-between gap-3 rounded-2xl border-2 border-violet-200 bg-violet-50 p-4">
           <div>
-            <p className="font-bold text-violet-800">✨ חדש: בלי הקלדה, ותרגול שמותאם אליך</p>
-            <p className="mt-1 text-sm text-violet-700">הכול בלחיצות. "תרגול אישי" מחזק בדיוק את מה שקשה לך.</p>
+            <p className="font-bold text-violet-800">✨ חדש: מסלול ברמה גבוהה יותר, שיחות ותרגול אישי</p>
+            <p className="mt-1 text-sm text-violet-700">ביטויים ארגנטינאיים ומשפטים יומיומיים, הכול בלחיצות.</p>
           </div>
           <button type="button" onClick={dismissWhatsNew} aria-label="סגירה" className="h-10 w-10 shrink-0 text-violet-500">
             ✕
@@ -122,19 +123,7 @@ export function Home({ state, today, newWordsAvailable, onStartLesson, onStartRe
         </section>
       )}
 
-      {newWordsAvailable > 0 ? (
-        <button
-          type="button"
-          onClick={onStartLesson}
-          className={`min-h-16 rounded-2xl px-6 text-xl font-semibold shadow active:scale-[0.98] ${
-            due.length > 0 ? 'bg-white text-orange-600' : 'bg-orange-500 text-white'
-          }`}
-        >
-          שיעור חדש: {newWordsAvailable} מילים
-        </button>
-      ) : (
-        <p className="rounded-2xl bg-white p-4 text-center">למדת את כל המילים! 🎉</p>
-      )}
+      <Path path={buildPath(topics, words, state.cards, state.settings.skipBasics)} highlight={due.length === 0} onStart={onStartLesson} />
 
       {s.wordsLearned >= 4 && (
         <button

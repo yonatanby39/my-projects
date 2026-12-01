@@ -1,0 +1,122 @@
+[
+  {
+    "es": "no anda",
+    "he": "לא עובד",
+    "example": {
+      "es": "El wifi no anda.",
+      "he": "הוויי-פיי לא עובד."
+    }
+  },
+  {
+    "es": "se me rompió",
+    "he": "נשבר לי",
+    "example": {
+      "es": "Se me rompió el celular.",
+      "he": "נשבר לי הטלפון."
+    }
+  },
+  {
+    "es": "perdí",
+    "he": "איבדתי",
+    "example": {
+      "es": "Perdí las llaves de casa.",
+      "he": "איבדתי את המפתחות של הבית."
+    }
+  },
+  {
+    "es": "¿me podés ayudar?",
+    "he": "אתה יכול לעזור לי?",
+    "example": {
+      "es": "Perdón, ¿me podés ayudar con la valija?",
+      "he": "סליחה, אתה יכול לעזור לי עם המזוודה?"
+    }
+  },
+  {
+    "es": "¿me lo repetís?",
+    "he": "אתה יכול לחזור על זה?",
+    "example": {
+      "es": "No escuché bien, ¿me lo repetís?",
+      "he": "לא שמעתי טוב, אתה יכול לחזור על זה?"
+    }
+  },
+  {
+    "es": "me equivoqué",
+    "he": "טעיתי",
+    "example": {
+      "es": "Perdón, me equivoqué de número.",
+      "he": "סליחה, טעיתי במספר."
+    }
+  },
+  {
+    "es": "no tengo batería",
+    "he": "אין לי סוללה",
+    "example": {
+      "es": "Te escribo después, no tengo batería.",
+      "he": "אכתוב לך אחר כך, אין לי סוללה."
+    }
+  },
+  {
+    "es": "no hay señal",
+    "he": "אין קליטה",
+    "example": {
+      "es": "Acá no hay señal, salgo afuera.",
+      "he": "כאן אין קליטה, אני יוצא החוצה."
+    }
+  },
+  {
+    "es": "me siento mal",
+    "he": "אני מרגיש לא טוב",
+    "example": {
+      "es": "Hoy no voy, me siento mal.",
+      "he": "היום אני לא בא, אני מרגיש לא טוב."
+    }
+  },
+  {
+    "es": "necesito un médico",
+    "he": "אני צריך רופא",
+    "example": {
+      "es": "Mi amigo necesita un médico.",
+      "he": "החבר שלי צריך רופא."
+    }
+  },
+  {
+    "es": "está cerrado",
+    "he": "זה סגור",
+    "example": {
+      "es": "El banco está cerrado los domingos.",
+      "he": "הבנק סגור בימי ראשון."
+    }
+  },
+  {
+    "es": "no me alcanza",
+    "he": "לא מספיק לי",
+    "example": {
+      "es": "No me alcanza la plata para el alquiler.",
+      "he": "לא מספיק לי הכסף לשכר הדירה."
+    }
+  },
+  {
+    "es": "¿hay wifi?",
+    "he": "יש וויי-פיי?",
+    "example": {
+      "es": "Disculpá, ¿hay wifi acá?",
+      "he": "סליחה, יש כאן וויי-פיי?"
+    }
+  },
+  {
+    "es": "se cortó la luz",
+    "he": "הייתה הפסקת חשמל",
+    "example": {
+      "es": "Se cortó la luz en todo el barrio.",
+      "he": "הייתה הפסקת חשמל בכל השכונה."
+    }
+  },
+  {
+    "es": "no pasa nada",
+    "he": "לא נורא, אין בעיה",
+    "example": {
+      "es": "—Perdón, llegué tarde. —No pasa nada.",
+      "he": "—סליחה, איחרתי. —לא נורא."
+    }
+  }
+]

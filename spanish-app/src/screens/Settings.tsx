@@ -7,13 +7,15 @@ interface Props {
   onChangeSound: (on: boolean) => void
   typingOn: boolean
   onChangeTyping: (on: boolean) => void
+  skipBasics: boolean
+  onChangeSkipBasics: (on: boolean) => void
   onChangeVoice: (voiceURI: string | null) => void
   onBack: () => void
 }
 
 const SAMPLE = '¡Hola, che! ¿Cómo andás? Vos tenés razón.'
 
-export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeTyping, onChangeVoice, onBack }: Props) {
+export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeTyping, skipBasics, onChangeSkipBasics, onChangeVoice, onBack }: Props) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [loaded, setLoaded] = useState(false)
 
@@ -105,6 +107,18 @@ export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeT
             type="checkbox"
             checked={typingOn}
             onChange={(e) => onChangeTyping(e.target.checked)}
+            className="h-7 w-7 accent-orange-500"
+          />
+        </label>
+        <label className="mt-2 flex min-h-12 items-center justify-between gap-3 border-t border-slate-100 pt-2">
+          <span>
+            <span className="block text-lg font-semibold">לדלג על הבסיס</span>
+            <span className="block text-sm text-slate-500">המסלול מתחיל בביטויים ומשפטים יומיומיים</span>
+          </span>
+          <input
+            type="checkbox"
+            checked={skipBasics}
+            onChange={(e) => onChangeSkipBasics(e.target.checked)}
             className="h-7 w-7 accent-orange-500"
           />
         </label>

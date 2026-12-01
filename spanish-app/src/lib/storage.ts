@@ -32,6 +32,8 @@ export interface Settings {
   dailyGoalXp: number
   /** Include exercises that need typing. Off by default (tap-only practice). */
   typingOn: boolean
+  /** Start the learning path at level 2; basic units stay available but are not required. */
+  skipBasics: boolean
 }
 
 export interface AppState {
@@ -54,7 +56,7 @@ export function defaultState(): AppState {
     cards: {},
     streak: { current: 0, longest: 0, lastActiveDate: null },
     daily: {},
-    settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50, typingOn: false },
+    settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50, typingOn: false, skipBasics: true },
     skillStats: {},
     conversations: {},
   }

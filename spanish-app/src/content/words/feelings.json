@@ -1,0 +1,122 @@
+[
+  {
+    "es": "me encanta",
+    "he": "אני מת על, אני מאוד אוהב",
+    "example": {
+      "es": "Me encanta el dulce de leche.",
+      "he": "אני מת על דולסה דה לצ'ה."
+    }
+  },
+  {
+    "es": "no me gusta nada",
+    "he": "אני בכלל לא אוהב",
+    "example": {
+      "es": "No me gusta nada el frío.",
+      "he": "אני בכלל לא אוהב את הקור."
+    }
+  },
+  {
+    "es": "me da igual",
+    "he": "לא אכפת לי, לא משנה לי",
+    "example": {
+      "es": "—¿Pizza o empanadas? —Me da igual.",
+      "he": "—פיצה או אמפנדס? —לא משנה לי."
+    }
+  },
+  {
+    "es": "tengo ganas de",
+    "he": "בא לי ל...",
+    "example": {
+      "es": "Tengo ganas de ir a la playa.",
+      "he": "בא לי ללכת לים."
+    }
+  },
+  {
+    "es": "me muero de hambre",
+    "he": "אני מת מרעב",
+    "example": {
+      "es": "Me muero de hambre, ¿comemos?",
+      "he": "אני מת מרעב, נאכל?"
+    }
+  },
+  {
+    "es": "tengo sueño",
+    "he": "אני עייף, רוצה לישון",
+    "example": {
+      "es": "Tengo sueño, me voy a acostar.",
+      "he": "אני עייף, אני הולך לישון."
+    }
+  },
+  {
+    "es": "estoy podrido",
+    "he": "נמאס לי",
+    "example": {
+      "es": "Estoy podrido de este calor.",
+      "he": "נמאס לי מהחום הזה."
+    }
+  },
+  {
+    "es": "estoy nervioso",
+    "he": "אני לחוץ",
+    "example": {
+      "es": "Estoy nervioso por la entrevista.",
+      "he": "אני לחוץ בגלל הראיון."
+    }
+  },
+  {
+    "es": "¡qué bronca!",
+    "he": "איזה עצבים!",
+    "example": {
+      "es": "¡Qué bronca! Perdí el colectivo.",
+      "he": "איזה עצבים! פספסתי את האוטובוס."
+    }
+  },
+  {
+    "es": "¡qué lástima!",
+    "he": "איזה חבל!",
+    "example": {
+      "es": "¿No podés venir? ¡Qué lástima!",
+      "he": "אתה לא יכול לבוא? איזה חבל!"
+    }
+  },
+  {
+    "es": "me alegro",
+    "he": "אני שמח (בשבילך)",
+    "example": {
+      "es": "Me alegro mucho por vos.",
+      "he": "אני מאוד שמח בשבילך."
+    }
+  },
+  {
+    "es": "creo que sí",
+    "he": "אני חושב שכן",
+    "example": {
+      "es": "—¿Viene Nico? —Creo que sí.",
+      "he": "—ניקו בא? —אני חושב שכן."
+    }
+  },
+  {
+    "es": "me preocupa",
+    "he": "מדאיג אותי",
+    "example": {
+      "es": "Me preocupa mi abuela, está enferma.",
+      "he": "סבתא שלי מדאיגה אותי, היא חולה."
+    }
+  },
+  {
+    "es": "estoy re contento",
+    "he": "אני ממש שמח",
+    "example": {
+      "es": "Estoy re contento con el nuevo laburo.",
+      "he": "אני ממש שמח בעבודה החדשה."
+    }
+  },
+  {
+    "es": "me cae bien",
+    "he": "הוא נחמד בעיניי, אני מחבב",
+    "example": {
+      "es": "Tu primo me cae re bien.",
+      "he": "אני ממש מחבב את בן הדוד שלך."
+    }
+  }
+]

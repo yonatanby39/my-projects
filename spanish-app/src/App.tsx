@@ -3,9 +3,10 @@ import { type ConjugationQuestion, buildDrill } from './lib/conjugation'
 import { type Word, persons, sentences, verbs, words, wordsById } from './lib/content'
 import { practiceWordIds, recordSkill, wordStrength, weakWordIds } from './lib/adaptive'
 import { buildLesson, buildReview } from './lib/exercises'
-import { addXp, dueWordIds, learnWords, nextNewWordIds, recordPractice, reviewWord, xpToday } from './lib/progress'
+import { addXp, dueWordIds, learnWords, recordPractice, reviewWord, xpToday } from './lib/progress'
 import { isDue } from './lib/srs'
 import { type Session as SessionState, XP_LESSON_BONUS, XP_REVIEW_BONUS } from './lib/session'
+import { nextWordsInUnit } from './lib/path'
 import { speechSupported } from './lib/speech'
 import { type Conversation, XP_CONVERSATION_BONUS, XP_PER_TURN } from './lib/conversation'
 import { Chat } from './screens/Chat'
@@ -19,7 +20,6 @@ import { today, useAppState } from './useAppState'
 
 const LESSON_SIZE = 6
 const DRILL_SIZE = 10
-const allWordIds = words.map((w) => w.id)
 
 type Mode = 'lesson' | 'review' | 'practice' | 'chat'
 
@@ -160,13 +160,14 @@ export default function App() {
           soundOn={soundOn}
           typingOn={typingOn}
           onChangeTyping={(on) => update((s) => ({ ...s, settings: { ...s.settings, typingOn: on } }))}
+          skipBasics={state.settings.skipBasics}
+          onChangeSkipBasics={(on) => update((s) => ({ ...s, settings: { ...s.settings, skipBasics: on } }))}
           onChangeVoice={(v) => update((s) => ({ ...s, settings: { ...s.settings, voiceURI: v } }))}
           onChangeSound={(on) => update((s) => ({ ...s, settings: { ...s.settings, soundOn: on } }))}
           onBack={goHome}
         />
       )
     case 'home': {
-      const nextIds = nextNewWordIds(state, allWordIds, LESSON_SIZE)
       const toWords = (ids: string[]) => ids.flatMap((id) => wordsById.get(id) ?? [])
       const start = (mode: Mode, ids: string[], extraIds: string[] = []) =>
         setScreen({ name: 'session', mode, words: toWords(ids), extra: toWords(extraIds), key: Date.now() })
@@ -174,8 +175,13 @@ export default function App() {
         <Home
           state={state}
           today={today()}
-          newWordsAvailable={nextIds.length}
-          onStartLesson={() => start('lesson', nextIds, weakWordIds(state.cards, 3))}
+          onStartLesson={(topicId) =>
+            start(
+              'lesson',
+              nextWordsInUnit(topicId, words, state.cards, LESSON_SIZE).map((w) => w.id),
+              weakWordIds(state.cards, 3),
+            )
+          }
           onStartPractice={() => start('practice', practiceWordIds(state.cards, 10, Math.random))}
           onStartChat={(conversation) => setScreen({ name: 'chat', conversation, key: Date.now() })}
           onStartReview={() => start('review', dueWordIds(state, today()))}

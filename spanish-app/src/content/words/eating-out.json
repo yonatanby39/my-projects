@@ -1,0 +1,122 @@
+[
+  {
+    "es": "¿tienen mesa para dos?",
+    "he": "יש לכם שולחן לשניים?",
+    "example": {
+      "es": "Hola, ¿tienen mesa para dos?",
+      "he": "שלום, יש לכם שולחן לשניים?"
+    }
+  },
+  {
+    "es": "¿qué me recomendás?",
+    "he": "מה אתה ממליץ לי?",
+    "example": {
+      "es": "No sé qué pedir, ¿qué me recomendás?",
+      "he": "אני לא יודע מה להזמין, מה אתה ממליץ?"
+    }
+  },
+  {
+    "es": "para mí lo mismo",
+    "he": "בשבילי אותו דבר",
+    "example": {
+      "es": "—Un bife con papas. —Para mí lo mismo.",
+      "he": "—סטייק עם צ'יפס. —בשבילי אותו דבר."
+    }
+  },
+  {
+    "es": "está riquísimo",
+    "he": "זה טעים מאוד",
+    "example": {
+      "es": "¡Este flan está riquísimo!",
+      "he": "הפלאן הזה טעים מאוד!"
+    }
+  },
+  {
+    "es": "¿me cobrás?",
+    "he": "אפשר לשלם? (תחייב אותי?)",
+    "example": {
+      "es": "Perdón, ¿me cobrás cuando puedas?",
+      "he": "סליחה, אפשר לשלם כשתוכל?"
+    }
+  },
+  {
+    "es": "la propina",
+    "he": "הטיפ",
+    "example": {
+      "es": "Dejamos la propina en la mesa.",
+      "he": "השארנו את הטיפ על השולחן."
+    }
+  },
+  {
+    "es": "sin sal",
+    "he": "בלי מלח",
+    "example": {
+      "es": "¿Me lo podés hacer sin sal?",
+      "he": "אפשר להכין לי את זה בלי מלח?"
+    }
+  },
+  {
+    "es": "¿pedimos algo?",
+    "he": "נזמין משהו?",
+    "example": {
+      "es": "Tengo hambre, ¿pedimos algo?",
+      "he": "אני רעב, נזמין משהו?"
+    }
+  },
+  {
+    "es": "hay que esperar",
+    "he": "צריך לחכות",
+    "example": {
+      "es": "Está lleno, hay que esperar media hora.",
+      "he": "מלא, צריך לחכות חצי שעה."
+    }
+  },
+  {
+    "es": "¿dónde queda?",
+    "he": "איפה זה נמצא?",
+    "example": {
+      "es": "¿Dónde queda ese restaurante?",
+      "he": "איפה נמצאת המסעדה הזאת?"
+    }
+  },
+  {
+    "es": "queda cerca",
+    "he": "זה קרוב",
+    "example": {
+      "es": "El bar queda cerca de mi casa.",
+      "he": "הבר קרוב לבית שלי."
+    }
+  },
+  {
+    "es": "la carta",
+    "he": "התפריט",
+    "example": {
+      "es": "¿Me pasás la carta, por favor?",
+      "he": "תעביר לי את התפריט, בבקשה?"
+    }
+  },
+  {
+    "es": "una mesa afuera",
+    "he": "שולחן בחוץ",
+    "example": {
+      "es": "Queremos una mesa afuera, hace calor.",
+      "he": "אנחנו רוצים שולחן בחוץ, חם."
+    }
+  },
+  {
+    "es": "¿algo para tomar?",
+    "he": "משהו לשתות?",
+    "example": {
+      "es": "¿Van a querer algo para tomar?",
+      "he": "תרצו משהו לשתות?"
+    }
+  },
+  {
+    "es": "¡salud!",
+    "he": "לחיים!",
+    "example": {
+      "es": "¡Salud! Por los amigos.",
+      "he": "לחיים! לחברים."
+    }
+  }
+]

@@ -198,5 +198,110 @@
     "topic": "phrases",
     "es": "Claro, no hay problema.",
     "he": "בטח, אין בעיה."
+  },
+  {
+    "topic": "expressions",
+    "es": "Che, ¡qué copado este lugar!",
+    "he": "אחי, איזה מקום מגניב!"
+  },
+  {
+    "topic": "expressions",
+    "es": "Posta, la pasé re bien.",
+    "he": "באמת, היה לי ממש טוב."
+  },
+  {
+    "topic": "expressions",
+    "es": "Ni idea, preguntale a Nico.",
+    "he": "אין לי מושג, תשאל את ניקו."
+  },
+  {
+    "topic": "routine",
+    "es": "Me levanto, me ducho y desayuno.",
+    "he": "אני קם, מתקלח ואוכל ארוחת בוקר."
+  },
+  {
+    "topic": "routine",
+    "es": "Después del laburo salgo a correr.",
+    "he": "אחרי העבודה אני יוצא לרוץ."
+  },
+  {
+    "topic": "routine",
+    "es": "Los domingos me quedo en casa.",
+    "he": "בימי ראשון אני נשאר בבית."
+  },
+  {
+    "topic": "plans",
+    "es": "¿Nos juntamos mañana a la tarde?",
+    "he": "ניפגש מחר אחר הצהריים?"
+  },
+  {
+    "topic": "plans",
+    "es": "Quedamos a las nueve en el bar.",
+    "he": "קבענו בתשע בבר."
+  },
+  {
+    "topic": "plans",
+    "es": "Hoy no puedo, mejor otro día.",
+    "he": "היום אני לא יכול, עדיף ביום אחר."
+  },
+  {
+    "topic": "past",
+    "es": "Ayer fui a la cancha con mi viejo.",
+    "he": "אתמול הלכתי למגרש עם אבא שלי."
+  },
+  {
+    "topic": "past",
+    "es": "El finde me quedé en casa.",
+    "he": "בסוף השבוע נשארתי בבית."
+  },
+  {
+    "topic": "past",
+    "es": "Anoche salí y la pasé bárbaro.",
+    "he": "אתמול בלילה יצאתי והיה לי מעולה."
+  },
+  {
+    "topic": "feelings",
+    "es": "Tengo ganas de comer una pizza.",
+    "he": "בא לי לאכול פיצה."
+  },
+  {
+    "topic": "feelings",
+    "es": "Me da igual, elegí vos.",
+    "he": "לא משנה לי, תבחר אתה."
+  },
+  {
+    "topic": "feelings",
+    "es": "Estoy re contento de verte.",
+    "he": "אני ממש שמח לראות אותך."
+  },
+  {
+    "topic": "eating-out",
+    "es": "¿Qué me recomendás para comer?",
+    "he": "מה אתה ממליץ לי לאכול?"
+  },
+  {
+    "topic": "eating-out",
+    "es": "Para mí una milanesa con papas fritas.",
+    "he": "בשבילי מילנסה עם צ'יפס."
+  },
+  {
+    "topic": "eating-out",
+    "es": "¿Me cobrás? Pago con tarjeta.",
+    "he": "אפשר לשלם? אני משלם בכרטיס."
+  },
+  {
+    "topic": "problems",
+    "es": "Se me rompió el celular otra vez.",
+    "he": "נשבר לי הטלפון שוב."
+  },
+  {
+    "topic": "problems",
+    "es": "Perdí la SUBE en el colectivo.",
+    "he": "איבדתי את כרטיס הנסיעה באוטובוס."
+  },
+  {
+    "topic": "problems",
+    "es": "No anda la heladera, ¿me ayudás?",
+    "he": "המקרר לא עובד, תעזור לי?"
   }
 ]

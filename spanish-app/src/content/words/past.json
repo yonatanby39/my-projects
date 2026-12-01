@@ -1,0 +1,122 @@
+[
+  {
+    "es": "¿qué hiciste?",
+    "he": "מה עשית?",
+    "example": {
+      "es": "¿Qué hiciste el fin de semana?",
+      "he": "מה עשית בסוף השבוע?"
+    }
+  },
+  {
+    "es": "¿cómo te fue?",
+    "he": "איך היה לך? איך הלך?",
+    "example": {
+      "es": "¿Cómo te fue en el laburo?",
+      "he": "איך היה בעבודה?"
+    }
+  },
+  {
+    "es": "me fue bien",
+    "he": "הלך לי טוב",
+    "example": {
+      "es": "Me fue bien en la entrevista.",
+      "he": "הראיון הלך לי טוב."
+    }
+  },
+  {
+    "es": "la pasé bárbaro",
+    "he": "היה לי מעולה",
+    "example": {
+      "es": "Fui a la fiesta y la pasé bárbaro.",
+      "he": "הלכתי למסיבה והיה לי מעולה."
+    }
+  },
+  {
+    "es": "fui",
+    "he": "הלכתי, נסעתי",
+    "example": {
+      "es": "Ayer fui al cine con Sofi.",
+      "he": "אתמול הלכתי לקולנוע עם סופי."
+    }
+  },
+  {
+    "es": "comí",
+    "he": "אכלתי",
+    "example": {
+      "es": "Comí un asado buenísimo.",
+      "he": "אכלתי אסאדו מעולה."
+    }
+  },
+  {
+    "es": "vi",
+    "he": "ראיתי",
+    "example": {
+      "es": "Vi una película muy buena.",
+      "he": "ראיתי סרט טוב מאוד."
+    }
+  },
+  {
+    "es": "salí",
+    "he": "יצאתי",
+    "example": {
+      "es": "Anoche salí con mis amigos.",
+      "he": "אתמול בלילה יצאתי עם החברים שלי."
+    }
+  },
+  {
+    "es": "me quedé",
+    "he": "נשארתי",
+    "example": {
+      "es": "Me quedé en casa todo el día.",
+      "he": "נשארתי בבית כל היום."
+    }
+  },
+  {
+    "es": "estuve",
+    "he": "הייתי",
+    "example": {
+      "es": "Estuve muy ocupado esta semana.",
+      "he": "הייתי מאוד עסוק השבוע."
+    }
+  },
+  {
+    "es": "dormí",
+    "he": "ישנתי",
+    "example": {
+      "es": "Dormí mal, estoy muerto.",
+      "he": "ישנתי רע, אני גמור."
+    }
+  },
+  {
+    "es": "trabajé",
+    "he": "עבדתי",
+    "example": {
+      "es": "Trabajé todo el día.",
+      "he": "עבדתי כל היום."
+    }
+  },
+  {
+    "es": "conocí",
+    "he": "הכרתי",
+    "example": {
+      "es": "Conocí a una chica muy simpática.",
+      "he": "הכרתי בחורה מאוד נחמדה."
+    }
+  },
+  {
+    "es": "llegué",
+    "he": "הגעתי",
+    "example": {
+      "es": "Llegué a Buenos Aires el lunes.",
+      "he": "הגעתי לבואנוס איירס ביום שני."
+    }
+  },
+  {
+    "es": "anoche",
+    "he": "אתמול בלילה",
+    "example": {
+      "es": "Anoche llovió un montón.",
+      "he": "אתמול בלילה ירד המון גשם."
+    }
+  }
+]

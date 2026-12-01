@@ -32,6 +32,8 @@ export interface Topic {
   he: string
   es: string
   order: number
+  /** 1 = basics, 2 = everyday expressions and sentences. */
+  level: 1 | 2
 }
 
 export type PersonKey = 'yo' | 'vos' | 'el' | 'nosotros' | 'ellos'

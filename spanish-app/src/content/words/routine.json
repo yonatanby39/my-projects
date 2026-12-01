@@ -1,0 +1,122 @@
+[
+  {
+    "es": "me levanto",
+    "he": "אני קם",
+    "example": {
+      "es": "Me levanto a las siete todos los días.",
+      "he": "אני קם בשבע כל יום."
+    }
+  },
+  {
+    "es": "me ducho",
+    "he": "אני מתקלח",
+    "example": {
+      "es": "Me ducho a la mañana antes del laburo.",
+      "he": "אני מתקלח בבוקר לפני העבודה."
+    }
+  },
+  {
+    "es": "desayuno",
+    "he": "אני אוכל ארוחת בוקר",
+    "example": {
+      "es": "Desayuno café con tostadas.",
+      "he": "אני אוכל לארוחת בוקר קפה עם טוסטים."
+    }
+  },
+  {
+    "es": "voy al trabajo",
+    "he": "אני הולך לעבודה",
+    "example": {
+      "es": "Voy al trabajo en subte.",
+      "he": "אני נוסע לעבודה ברכבת התחתית."
+    }
+  },
+  {
+    "es": "almuerzo",
+    "he": "אני אוכל צהריים",
+    "example": {
+      "es": "Almuerzo con mis compañeros.",
+      "he": "אני אוכל צהריים עם החברים לעבודה."
+    }
+  },
+  {
+    "es": "vuelvo a casa",
+    "he": "אני חוזר הביתה",
+    "example": {
+      "es": "Vuelvo a casa a las seis.",
+      "he": "אני חוזר הביתה בשש."
+    }
+  },
+  {
+    "es": "hago las compras",
+    "he": "אני עושה קניות",
+    "example": {
+      "es": "Los sábados hago las compras en el súper.",
+      "he": "בשבתות אני עושה קניות בסופר."
+    }
+  },
+  {
+    "es": "lavo los platos",
+    "he": "אני שוטף כלים",
+    "example": {
+      "es": "Después de cenar lavo los platos.",
+      "he": "אחרי ארוחת הערב אני שוטף כלים."
+    }
+  },
+  {
+    "es": "saco al perro",
+    "he": "אני מוציא את הכלב",
+    "example": {
+      "es": "Saco al perro dos veces por día.",
+      "he": "אני מוציא את הכלב פעמיים ביום."
+    }
+  },
+  {
+    "es": "miro una serie",
+    "he": "אני רואה סדרה",
+    "example": {
+      "es": "A la noche miro una serie en la tele.",
+      "he": "בלילה אני רואה סדרה בטלוויזיה."
+    }
+  },
+  {
+    "es": "salgo a correr",
+    "he": "אני יוצא לרוץ",
+    "example": {
+      "es": "Salgo a correr por el parque.",
+      "he": "אני יוצא לרוץ בפארק."
+    }
+  },
+  {
+    "es": "me acuesto",
+    "he": "אני הולך לישון",
+    "example": {
+      "es": "Me acuesto tarde los viernes.",
+      "he": "בימי שישי אני הולך לישון מאוחר."
+    }
+  },
+  {
+    "es": "me visto",
+    "he": "אני מתלבש",
+    "example": {
+      "es": "Me visto rápido y salgo.",
+      "he": "אני מתלבש מהר ויוצא."
+    }
+  },
+  {
+    "es": "cocino",
+    "he": "אני מבשל",
+    "example": {
+      "es": "Los domingos cocino para toda la familia.",
+      "he": "בימי ראשון אני מבשל לכל המשפחה."
+    }
+  },
+  {
+    "es": "me quedo en casa",
+    "he": "אני נשאר בבית",
+    "example": {
+      "es": "Cuando llueve me quedo en casa.",
+      "he": "כשיורד גשם אני נשאר בבית."
+    }
+  }
+]

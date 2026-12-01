@@ -1,0 +1,146 @@
+[
+  {
+    "es": "¡qué copado!",
+    "he": "איזה מגניב!",
+    "example": {
+      "es": "¡Qué copado tu departamento!",
+      "he": "איזו דירה מגניבה יש לך!"
+    }
+  },
+  {
+    "es": "re",
+    "he": "ממש, מאוד (סלנג)",
+    "example": {
+      "es": "La fiesta estuvo re linda.",
+      "he": "המסיבה הייתה ממש יפה."
+    }
+  },
+  {
+    "es": "bárbaro",
+    "he": "מעולה, מצוין",
+    "example": {
+      "es": "—¿Nos vemos a las ocho? —¡Bárbaro!",
+      "he": "—נתראה בשמונה? —מצוין!"
+    }
+  },
+  {
+    "es": "ni idea",
+    "he": "אין לי מושג",
+    "example": {
+      "es": "—¿Dónde está Juan? —Ni idea.",
+      "he": "—איפה חואן? —אין לי מושג."
+    }
+  },
+  {
+    "es": "qué sé yo",
+    "he": "מה אני יודע, לא יודע",
+    "example": {
+      "es": "Y bueno, qué sé yo, capaz que llueve.",
+      "he": "נו, מה אני יודע, אולי ירד גשם."
+    }
+  },
+  {
+    "es": "tranqui",
+    "he": "רגוע, בקטנה",
+    "example": {
+      "es": "Tranqui, no pasa nada.",
+      "he": "בקטנה, לא קרה כלום."
+    }
+  },
+  {
+    "es": "buena onda",
+    "he": "אווירה טובה, אדם נחמד",
+    "example": {
+      "es": "Tu hermana es re buena onda.",
+      "he": "אחותך ממש נחמדה."
+    }
+  },
+  {
+    "es": "mala onda",
+    "he": "לא נחמד, אווירה רעה",
+    "example": {
+      "es": "No seas mala onda, vení con nosotros.",
+      "he": "אל תהיה לא נחמד, בוא איתנו."
+    }
+  },
+  {
+    "es": "laburo",
+    "he": "עבודה (סלנג)",
+    "example": {
+      "es": "Hoy tengo mucho laburo.",
+      "he": "היום יש לי הרבה עבודה."
+    }
+  },
+  {
+    "es": "guita",
+    "he": "כסף (סלנג)",
+    "example": {
+      "es": "No tengo guita para el taxi.",
+      "he": "אין לי כסף למונית."
+    }
+  },
+  {
+    "es": "bondi",
+    "he": "אוטובוס (סלנג)",
+    "example": {
+      "es": "Me tomo el bondi en la esquina.",
+      "he": "אני תופס את האוטובוס בפינה."
+    }
+  },
+  {
+    "es": "birra",
+    "he": "בירה (סלנג)",
+    "example": {
+      "es": "¿Vamos a tomar una birra?",
+      "he": "הולכים לשתות בירה?"
+    }
+  },
+  {
+    "es": "posta",
+    "he": "באמת, ברצינות",
+    "example": {
+      "es": "¿Posta? No te puedo creer.",
+      "he": "באמת? אני לא מאמין לך."
+    }
+  },
+  {
+    "es": "¡ojo!",
+    "he": "זהירות! שים לב!",
+    "example": {
+      "es": "¡Ojo! El piso está mojado.",
+      "he": "זהירות! הרצפה רטובה."
+    }
+  },
+  {
+    "es": "al toque",
+    "he": "מיד, תכף",
+    "example": {
+      "es": "Te llamo al toque.",
+      "he": "אני מתקשר אליך מיד."
+    }
+  },
+  {
+    "es": "fiaca",
+    "he": "עצלות",
+    "example": {
+      "es": "Hoy tengo fiaca, no quiero salir.",
+      "he": "היום אני עצלן, לא בא לי לצאת."
+    }
+  },
+  {
+    "es": "me copa",
+    "he": "אני בעניין, אני אוהב את זה",
+    "example": {
+      "es": "Me copa la idea de ir a la playa.",
+      "he": "אני בעניין של ללכת לים."
+    }
+  },
+  {
+    "es": "un montón",
+    "he": "המון",
+    "example": {
+      "es": "Te extrañé un montón.",
+      "he": "התגעגעתי אליך המון."
+    }
+  }
+]
