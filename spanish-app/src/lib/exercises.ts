@@ -22,6 +22,8 @@ export type Exercise =
   | { type: 'dictation'; word: Word }
   /** Match Spanish and Hebrew pairs. */
   | { type: 'match'; words: Word[] }
+  /** Say the word or phrase out loud (speech recognition). */
+  | { type: 'speak'; word: Word }
   /** Translate a Hebrew sentence by tapping Spanish word tiles in order. `word` is absent for topic sentences. */
   | {
       type: 'build'
@@ -158,6 +160,7 @@ export function expectedAnswer(ex: Exercise): string {
     case 'typing':
     case 'dictation':
     case 'listen':
+    case 'speak':
       return displaySpanish(ex.word)
     case 'choice':
       return ex.direction === 'es-he' ? ex.word.he : displaySpanish(ex.word)
@@ -198,6 +201,8 @@ export interface BuildOptions {
   sentences?: readonly Sentence[]
   /** Include exercises that need typing (typing, dictation). Off by default. */
   typing?: boolean
+  /** Include speaking exercises (needs speech recognition). */
+  speaking?: boolean
   /** Recent accuracy per skill: weak skills get their exercise types more often. */
   skillStats?: SkillStats
   /** Strength 0..1 of a learned word: weak words get easier exercises, strong words harder ones. */
@@ -205,7 +210,7 @@ export interface BuildOptions {
 }
 
 const EASY = ['choice-es-he', 'listen', 'choice-he-es', 'fill']
-const HARD = ['listen-build', 'build', 'fill', 'choice-he-es', 'dictation', 'typing']
+const HARD = ['listen-build', 'build', 'speak', 'fill', 'choice-he-es', 'dictation', 'typing']
 
 /** Exercise types to use for a word, adapted to its strength. */
 function typesFor(word: Word, base: string[], opts: BuildOptions): string[] {
@@ -247,6 +252,8 @@ function practiceFor(word: Word, pool: readonly Word[], type: string, rng: Rng, 
       return audio ? makeBuild(word, pool, rng, true) : null
     case 'fill':
       return makeFill(word, pool, rng)
+    case 'speak':
+      return opts.speaking ? { type: 'speak', word } : null
     default:
       return null
   }
@@ -267,7 +274,7 @@ function rotate(word: Word, pool: readonly Word[], baseTypes: string[], start: n
 
 export const LESSON_GROUP_SIZE = 3
 
-const CONSOLIDATE = ['build', 'fill', 'listen-build', 'typing', 'choice-he-es', 'dictation']
+const CONSOLIDATE = ['build', 'fill', 'speak', 'listen-build', 'typing', 'choice-he-es', 'dictation']
 
 /**
  * A lesson teaches words in small groups: each word is introduced and checked right away,
@@ -305,7 +312,7 @@ export function buildLesson(
   return out
 }
 
-const REVIEW = ['choice-es-he', 'listen', 'fill', 'build', 'typing', 'listen-build', 'choice-he-es', 'dictation']
+const REVIEW = ['choice-es-he', 'listen', 'fill', 'speak', 'build', 'typing', 'listen-build', 'choice-he-es', 'dictation']
 export const REVIEW_MAX_WORDS = 15
 
 /** A review session: one varied exercise per due word, with a matching game after every 5 words. */

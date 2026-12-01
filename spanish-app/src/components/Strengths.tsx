@@ -4,7 +4,7 @@ import { displaySpanish, wordsById } from '../lib/content'
 import type { CardState } from '../lib/srs'
 import { Es } from './Es'
 
-const SKILLS: Skill[] = ['vocab', 'listening', 'sentences', 'conversation']
+const SKILLS: Skill[] = ['vocab', 'listening', 'sentences', 'conversation', 'speaking']
 
 /** "Your strengths" panel: accuracy per skill and the words that are strong / need work. */
 export function Strengths({ cards, skillStats }: { cards: Record<string, CardState>; skillStats: SkillStats }) {

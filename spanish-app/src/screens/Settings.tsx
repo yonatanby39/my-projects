@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { CloudBackup } from '../components/CloudBackup'
+import type { SyncStatus } from '../useCloudSync'
+import { recognitionSupported, unblockMic } from '../lib/recognition'
 import { loadVoices, pickVoice, speak, speechSupported, spanishVoices } from '../lib/speech'
 
 interface Props {
@@ -11,11 +14,14 @@ interface Props {
   onChangeSkipBasics: (on: boolean) => void
   onChangeVoice: (voiceURI: string | null) => void
   onBack: () => void
+  speakingOn: boolean
+  onChangeSpeaking: (on: boolean) => void
+  cloud: { email: string | null; status: SyncStatus; lastSynced: Date | null }
 }
 
 const SAMPLE = '¡Hola, che! ¿Cómo andás? Vos tenés razón.'
 
-export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeTyping, skipBasics, onChangeSkipBasics, onChangeVoice, onBack }: Props) {
+export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeTyping, skipBasics, onChangeSkipBasics, onChangeVoice, onBack, cloud, speakingOn, onChangeSpeaking }: Props) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [loaded, setLoaded] = useState(false)
 
@@ -31,6 +37,7 @@ export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeT
     }
   }, [])
 
+  const [micSupported] = useState(recognitionSupported)
   const auto = pickVoice(voices)
   const hasArgentine = voices.some((v) => v.lang.toLowerCase().replace('_', '-') === 'es-ar')
 
@@ -47,6 +54,8 @@ export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeT
         </button>
         <h1 className="text-2xl font-bold">הגדרות</h1>
       </header>
+
+      <CloudBackup {...cloud} />
 
       <section className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm">
         <h2 className="text-lg font-semibold">קול להגייה</h2>
@@ -112,6 +121,23 @@ export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeT
         </label>
         <label className="mt-2 flex min-h-12 items-center justify-between gap-3 border-t border-slate-100 pt-2">
           <span>
+            <span className="block text-lg font-semibold">תרגילי דיבור</span>
+            <span className="block text-sm text-slate-500">
+              {micSupported ? 'אומרים מילים ומשפטים בקול, והאפליקציה בודקת' : 'הדפדפן הזה לא תומך בזיהוי דיבור'}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            checked={speakingOn}
+            onChange={(e) => {
+              if (e.target.checked) unblockMic()
+              onChangeSpeaking(e.target.checked)
+            }}
+            className="h-7 w-7 accent-orange-500"
+          />
+        </label>
+        <label className="mt-2 flex min-h-12 items-center justify-between gap-3 border-t border-slate-100 pt-2">
+          <span>
             <span className="block text-lg font-semibold">לדלג על הבסיס</span>
             <span className="block text-sm text-slate-500">המסלול מתחיל בביטויים ומשפטים יומיומיים</span>
           </span>
@@ -128,7 +154,7 @@ export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeT
         <h2 className="mb-1 text-lg font-semibold text-slate-800">התקנה בטלפון</h2>
         <p>אנדרואיד (Chrome): תפריט ⋮ ואז "הוספה למסך הבית" או "התקנת אפליקציה".</p>
         <p className="mt-1">אייפון (Safari): כפתור השיתוף ואז "הוסף למסך הבית".</p>
-        <p className="mt-1">אחרי ההתקנה האפליקציה עובדת גם בלי אינטרנט. ההתקדמות נשמרת במכשיר הזה בלבד.</p>
+        <p className="mt-1">אחרי ההתקנה האפליקציה עובדת גם בלי אינטרנט. ההתקדמות נשמרת במכשיר, ואם התחברת לגיבוי גם בענן.</p>
       </section>
 
       <p className="text-center text-xs text-slate-400" dir="ltr">

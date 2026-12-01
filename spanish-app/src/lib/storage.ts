@@ -34,6 +34,8 @@ export interface Settings {
   typingOn: boolean
   /** Start the learning path at level 2; basic units stay available but are not required. */
   skipBasics: boolean
+  /** Include speaking exercises when the browser supports speech recognition. */
+  speakingOn: boolean
 }
 
 export interface AppState {
@@ -56,7 +58,7 @@ export function defaultState(): AppState {
     cards: {},
     streak: { current: 0, longest: 0, lastActiveDate: null },
     daily: {},
-    settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50, typingOn: false, skipBasics: true },
+    settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50, typingOn: false, skipBasics: true, speakingOn: true },
     skillStats: {},
     conversations: {},
   }
@@ -65,7 +67,7 @@ export function defaultState(): AppState {
 /** The subset of the Storage API we use, so tests can pass an in-memory fake. */
 export type KeyValueStore = Pick<Storage, 'getItem' | 'setItem'>
 
-function migrate(raw: unknown): AppState {
+export function migrate(raw: unknown): AppState {
   const base = defaultState()
   if (!raw || typeof raw !== 'object') return base
   const data = raw as Partial<AppState>

@@ -10,7 +10,8 @@ Out of scope for now: accounts, login, backend, payments, AI features. Everythin
 ## Stack
 - React + Vite + TypeScript, Tailwind CSS v4 (`@tailwindcss/vite`)
 - Vitest for unit tests
-- Persistence in `localStorage` (versioned schema)
+- Persistence in `localStorage` (versioned schema), with optional cloud backup in Supabase (project `nmrlvxlrzvymkpyqhjvf`, table `public.progress`, one row per user, RLS own-row only; email magic link or 6-digit code). `src/lib/merge.ts` merges device and cloud copies; `src/useCloudSync.ts` pulls on sign-in/foreground and pushes after changes.
+- Speaking exercises use the Web Speech recognition API (`src/lib/recognition.ts`, lang `es-AR`), lenient grading; hidden when unsupported or turned off.
 - PWA via `vite-plugin-pwa` (installable, offline precache of all assets and content)
 - Hosting: GitHub Pages from the `gh-pages` branch, deployed with `scripts/deploy-pages.sh` (https://yonatanby39.github.io/my-projects/)
 

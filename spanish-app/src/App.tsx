@@ -8,6 +8,7 @@ import { isDue } from './lib/srs'
 import { type Session as SessionState, XP_LESSON_BONUS, XP_REVIEW_BONUS } from './lib/session'
 import { nextWordsInUnit } from './lib/path'
 import { speechSupported } from './lib/speech'
+import { recognitionSupported } from './lib/recognition'
 import { type Conversation, XP_CONVERSATION_BONUS, XP_PER_TURN } from './lib/conversation'
 import { Chat } from './screens/Chat'
 import { Conjugation } from './screens/Conjugation'
@@ -17,6 +18,7 @@ import { LessonDone } from './screens/LessonDone'
 import { Session } from './screens/Session'
 import { Settings } from './screens/Settings'
 import { today, useAppState } from './useAppState'
+import { useCloudSync } from './useCloudSync'
 
 const LESSON_SIZE = 6
 const DRILL_SIZE = 10
@@ -34,6 +36,7 @@ type Screen =
 
 export default function App() {
   const [state, update] = useAppState()
+  const cloud = useCloudSync(state, update)
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const goHome = () => setScreen({ name: 'home' })
   const startDrill = () => setScreen({ name: 'conjugation', questions: buildDrill(verbs, persons, DRILL_SIZE) })
@@ -79,6 +82,7 @@ export default function App() {
         audio: speechSupported(),
         sentences,
         typing: typingOn,
+        speaking: state.settings.speakingOn && recognitionSupported(),
         skillStats: state.skillStats,
         strengthOf: (id: string) => (state.cards[id] ? wordStrength(state.cards[id]) : undefined),
       }
@@ -165,6 +169,9 @@ export default function App() {
           onChangeVoice={(v) => update((s) => ({ ...s, settings: { ...s.settings, voiceURI: v } }))}
           onChangeSound={(on) => update((s) => ({ ...s, settings: { ...s.settings, soundOn: on } }))}
           onBack={goHome}
+          cloud={cloud}
+          speakingOn={state.settings.speakingOn}
+          onChangeSpeaking={(on) => update((s) => ({ ...s, settings: { ...s.settings, speakingOn: on } }))}
         />
       )
     case 'home': {

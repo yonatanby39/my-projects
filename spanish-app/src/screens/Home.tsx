@@ -9,7 +9,7 @@ import { type Conversation, conversations, recommendedConversation } from '../li
 import { dueWordIds, stats, xpToday } from '../lib/progress'
 import type { AppState } from '../lib/storage'
 
-const WHATS_NEW_KEY = 'spanish-app:seen-v4'
+const WHATS_NEW_KEY = 'spanish-app:seen-v5'
 
 interface Props {
   state: AppState
@@ -63,8 +63,8 @@ export function Home({ state, today, onStartLesson, onStartReview, onStartConjug
       {showWhatsNew && (
         <section className="flex items-start justify-between gap-3 rounded-2xl border-2 border-violet-200 bg-violet-50 p-4">
           <div>
-            <p className="font-bold text-violet-800">✨ חדש: מסלול ברמה גבוהה יותר, שיחות ותרגול אישי</p>
-            <p className="mt-1 text-sm text-violet-700">ביטויים ארגנטינאיים ומשפטים יומיומיים, הכול בלחיצות.</p>
+            <p className="font-bold text-violet-800">✨ חדש: תרגילי דיבור וגיבוי בענן</p>
+            <p className="mt-1 text-sm text-violet-700">אומרים מילים בקול, והאפליקציה בודקת. לגיבוי ההתקדמות: הגדרות ← גיבוי בענן.</p>
           </div>
           <button type="button" onClick={dismissWhatsNew} aria-label="סגירה" className="h-10 w-10 shrink-0 text-violet-500">
             ✕

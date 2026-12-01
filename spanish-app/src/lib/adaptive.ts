@@ -7,7 +7,7 @@ import type { Exercise } from './exercises'
 import type { Rng } from './random'
 import type { CardState } from './srs'
 
-export type Skill = 'vocab' | 'listening' | 'sentences' | 'conversation' | 'writing'
+export type Skill = 'vocab' | 'listening' | 'sentences' | 'conversation' | 'writing' | 'speaking'
 
 export const SKILL_LABELS: Record<Skill, string> = {
   vocab: 'אוצר מילים',
@@ -15,6 +15,7 @@ export const SKILL_LABELS: Record<Skill, string> = {
   sentences: 'בניית משפטים',
   conversation: 'שיחה',
   writing: 'כתיבה',
+  speaking: 'דיבור',
 }
 
 /** Running accuracy per skill. Old results fade out so the numbers follow recent progress. */
@@ -43,6 +44,8 @@ export function skillOf(ex: Exercise): Skill | null {
       return 'sentences'
     case 'typing':
       return 'writing'
+    case 'speak':
+      return 'speaking'
   }
 }
 
@@ -128,6 +131,7 @@ export const TYPE_SKILL: Record<string, Skill> = {
   build: 'sentences',
   fill: 'sentences',
   typing: 'writing',
+  speak: 'speaking',
 }
 
 /**

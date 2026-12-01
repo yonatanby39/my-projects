@@ -200,3 +200,13 @@ describe('adaptive building', () => {
     expect(easy.some((e) => e.type === 'build' && e.word)).toBe(false)
   })
 })
+
+describe('speaking exercises', () => {
+  const pool = words.filter((w) => w.topic === words[0].topic)
+  it('appear only when speaking is on', () => {
+    const lesson = (speaking: boolean) =>
+      Array.from({ length: 20 }, (_, i) => buildLesson(pool.slice(0, 6), words, { audio: true, speaking, rng: seededRng(i) })).flat()
+    expect(lesson(false).some((e) => e.type === 'speak')).toBe(false)
+    expect(lesson(true).some((e) => e.type === 'speak')).toBe(true)
+  })
+})

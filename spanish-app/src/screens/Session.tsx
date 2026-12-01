@@ -7,6 +7,7 @@ import { Fill } from '../components/exercises/Fill'
 import { Intro } from '../components/exercises/Intro'
 import { Listen } from '../components/exercises/Listen'
 import { Match } from '../components/exercises/Match'
+import { Speak } from '../components/exercises/Speak'
 import { Typing } from '../components/exercises/Typing'
 import type { Exercise, ExerciseResult } from '../lib/exercises'
 import { type Session as SessionState, answer, current, isDone, next, progress, startSession } from '../lib/session'
@@ -79,6 +80,7 @@ export function Session({ exercises, voiceURI, soundOn, onFinish, onExit }: Prop
         {(ex.type === 'typing' || ex.type === 'dictation') && <Typing exercise={ex} {...props} />}
         {ex.type === 'build' && <Build exercise={ex} {...props} />}
         {ex.type === 'fill' && <Fill exercise={ex} {...props} />}
+        {ex.type === 'speak' && <Speak exercise={ex} {...props} />}
         {ex.type === 'match' && <Match exercise={ex} {...props} soundOn={soundOn} />}
       </div>
 
