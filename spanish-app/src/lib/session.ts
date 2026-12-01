@@ -2,6 +2,7 @@
  * Runs a list of exercises: wrong answers go to the end of the queue until answered right,
  * mistakes are counted per word, and points (XP) are collected.
  */
+import { type Skill, skillOf } from './adaptive'
 import { type Exercise, type ExerciseResult, isGraded, wordsOf } from './exercises'
 
 export const XP_CORRECT = 2
@@ -25,6 +26,8 @@ export interface Session {
   /** Graded exercises answered right the first time / all graded exercises. */
   firstTryCorrect: number
   gradedCount: number
+  /** First-attempt results per skill, for personalization. */
+  skillResults: { skill: Skill; correct: boolean }[]
 }
 
 export function startSession(exercises: Exercise[]): Session {
@@ -36,6 +39,7 @@ export function startSession(exercises: Exercise[]): Session {
     xp: 0,
     firstTryCorrect: 0,
     gradedCount: graded,
+    skillResults: [],
   }
 }
 
@@ -58,6 +62,8 @@ export function answer(s: Session, result: Pick<ExerciseResult, 'correct'>): Ses
   if (!item) return s
   const ex = item.exercise
   if (ex.type === 'intro') return s
+  const skill = skillOf(ex)
+  if (skill && !item.retry) s = { ...s, skillResults: [...s.skillResults, { skill, correct: result.correct }] }
   if (ex.type === 'match') return { ...s, xp: s.xp + (result.correct ? XP_MATCH_PERFECT : 0) }
 
   if (result.correct) {

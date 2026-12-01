@@ -2,6 +2,7 @@
  * All learner data lives in one versioned localStorage entry.
  * Bump SCHEMA_VERSION and add a migration in `migrate` when the shape changes.
  */
+import type { SkillStats } from './adaptive'
 import type { CardState } from './srs'
 
 export const STORAGE_KEY = 'spanish-app:state'
@@ -41,6 +42,10 @@ export interface AppState {
   /** Activity per date key. */
   daily: Record<string, DailyLog>
   settings: Settings
+  /** Recent accuracy per skill, for personalized practice. */
+  skillStats: SkillStats
+  /** Finished conversations: times completed and fewest mistakes. */
+  conversations: Record<string, { completed: number; bestMistakes: number }>
 }
 
 export function defaultState(): AppState {
@@ -50,6 +55,8 @@ export function defaultState(): AppState {
     streak: { current: 0, longest: 0, lastActiveDate: null },
     daily: {},
     settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50, typingOn: false },
+    skillStats: {},
+    conversations: {},
   }
 }
 
@@ -67,6 +74,8 @@ function migrate(raw: unknown): AppState {
     streak: { ...base.streak, ...data.streak },
     daily: data.daily ?? base.daily,
     settings: { ...base.settings, ...data.settings },
+    skillStats: data.skillStats ?? base.skillStats,
+    conversations: data.conversations ?? base.conversations,
   }
 }
 

@@ -179,3 +179,24 @@ describe('topic sentences', () => {
     expect(review.some((e) => e.type === 'build' && !e.word)).toBe(true)
   })
 })
+
+describe('adaptive building', () => {
+  it('mixes weak earlier words into a lesson', () => {
+    const six = words.filter((w) => w.topic === 'food').slice(0, 6)
+    const weak = words.filter((w) => w.topic === 'greetings').slice(0, 2)
+    const lesson = buildLesson(six, words, { audio: true, rng: rng() }, weak)
+    for (const w of weak) expect(lesson.some((e) => e.type !== 'match' && e.word?.id === w.id)).toBe(true)
+    // Weak words are practiced, never re-introduced.
+    expect(lesson.some((e) => e.type === 'intro' && weak.includes(e.word))).toBe(false)
+  })
+
+  it('gives strong words harder exercises and weak words easier ones', () => {
+    const list = words.slice(40, 52)
+    const hard = buildReview(list, words, { audio: true, rng: rng(), strengthOf: () => 0.9 })
+    const easy = buildReview(list, words, { audio: true, rng: rng(), strengthOf: () => 0.1 })
+    const count = (xs: typeof hard, pred: (e: (typeof hard)[number]) => boolean) => xs.filter(pred).length
+    const isSentence = (e: (typeof hard)[number]) => e.type === 'build' || e.type === 'fill'
+    expect(count(hard, isSentence)).toBeGreaterThan(count(easy, isSentence))
+    expect(easy.some((e) => e.type === 'build' && e.word)).toBe(false)
+  })
+})

@@ -1,0 +1,977 @@
+[
+  {
+    "id": "cafe",
+    "title": "בבית קפה",
+    "character": {
+      "name": "Martín",
+      "emoji": "☕",
+      "role": "מלצר"
+    },
+    "steps": [
+      {
+        "npc": {
+          "es": "¡Buenas! ¿Qué te traigo?",
+          "he": "שלום! מה להביא לך?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Un cortado y una medialuna, por favor.",
+              "he": "קורטדו וקרואסון, בבקשה.",
+              "ok": true
+            },
+            {
+              "es": "Tengo veinte años.",
+              "he": "אני בן עשרים.",
+              "ok": false,
+              "why": "זו לא תשובה לשאלה מה להביא לך."
+            },
+            {
+              "es": "Me voy a la cama.",
+              "he": "אני הולך לישון.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "¿La medialuna de manteca o de grasa?",
+          "he": "קרואסון חמאה או קרואסון מלוח?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "De manteca, gracias.",
+              "he": "של חמאה, תודה.",
+              "ok": true
+            },
+            {
+              "es": "A las tres de la tarde.",
+              "he": "בשלוש אחר הצהריים.",
+              "ok": false,
+              "why": "הוא שאל איזה סוג, לא מתי."
+            },
+            {
+              "es": "Sí, tengo un perro.",
+              "he": "כן, יש לי כלב.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Perfecto. ¿Para tomar acá o para llevar?",
+          "he": "מעולה. לשבת כאן או לקחת?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Para tomar acá.",
+              "he": "לשבת כאן.",
+              "ok": true
+            },
+            {
+              "es": "Para mañana a la noche.",
+              "he": "למחר בערב.",
+              "ok": false
+            },
+            {
+              "es": "Para mi hermano, que vive en Córdoba.",
+              "he": "בשביל אחי, שגר בקורדובה.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Listo, ya te lo traigo.",
+          "he": "סגור, כבר מביא לך."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¿Me traés la cuenta, por favor?",
+              "he": "תביא לי את החשבון, בבקשה?",
+              "ok": true
+            },
+            {
+              "es": "¿Me traés el colectivo, por favor?",
+              "he": "תביא לי את האוטובוס, בבקשה?",
+              "ok": false
+            },
+            {
+              "es": "¿Dónde está la playa?",
+              "he": "איפה החוף?",
+              "ok": false
+            }
+          ],
+          "prompt": "בסוף, בקש את החשבון"
+        }
+      },
+      {
+        "npc": {
+          "es": "Son tres mil quinientos pesos.",
+          "he": "זה שלושת אלפים וחמש מאות פסו."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¿Puedo pagar con tarjeta?",
+              "he": "אפשר לשלם בכרטיס?",
+              "ok": true
+            },
+            {
+              "es": "No, gracias, estoy lleno.",
+              "he": "לא תודה, אני שבע.",
+              "ok": false,
+              "why": "הוא אמר כמה לשלם, לא הציע עוד אוכל."
+            },
+            {
+              "es": "¡Feliz cumpleaños!",
+              "he": "יום הולדת שמח!",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Sí, claro. ¡Gracias, que tengas buen día!",
+          "he": "כן, בטח. תודה, שיהיה לך יום טוב!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "colectivo",
+    "title": "באוטובוס",
+    "character": {
+      "name": "Raúl",
+      "emoji": "🚌",
+      "role": "נהג אוטובוס"
+    },
+    "steps": [
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Disculpe, ¿este colectivo va a Palermo?",
+              "he": "סליחה, האוטובוס הזה נוסע לפלרמו?",
+              "ok": true
+            },
+            {
+              "es": "Disculpe, ¿este colectivo es caro?",
+              "he": "סליחה, האוטובוס הזה יקר?",
+              "ok": false
+            },
+            {
+              "es": "Disculpe, ¿usted tiene hijos?",
+              "he": "סליחה, יש לך ילדים?",
+              "ok": false
+            }
+          ],
+          "prompt": "שאל את הנהג אם האוטובוס נוסע לפלרמו"
+        }
+      },
+      {
+        "npc": {
+          "es": "Sí, pero tarda bastante. ¿A qué altura vas?",
+          "he": "כן, אבל זה לוקח די הרבה זמן. לאיזה מספר ברחוב אתה צריך?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Santa Fe al 3000.",
+              "he": "סנטה פה מספר 3000.",
+              "ok": true
+            },
+            {
+              "es": "Tengo un metro ochenta.",
+              "he": "אני מטר שמונים.",
+              "ok": false,
+              "why": "altura כאן זה מספר בית ברחוב, לא הגובה שלך 😉"
+            },
+            {
+              "es": "Muy bien, ¿y vos?",
+              "he": "טוב מאוד, ואתה?",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Dale, apoyá la SUBE ahí.",
+          "he": "יאללה, תעביר את כרטיס הנסיעה שם."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Listo. ¿Me avisás cuando lleguemos?",
+              "he": "סגור. תגיד לי כשנגיע?",
+              "ok": true
+            },
+            {
+              "es": "No, gracias, no tomo mate.",
+              "he": "לא תודה, אני לא שותה מאטה.",
+              "ok": false
+            },
+            {
+              "es": "¿Dónde está el baño?",
+              "he": "איפה השירותים?",
+              "ok": false
+            }
+          ],
+          "prompt": "בקש שיגיד לך כשמגיעים"
+        }
+      },
+      {
+        "npc": {
+          "es": "Sí, quedate tranquilo. Son unas quince cuadras.",
+          "he": "כן, תהיה רגוע. זה בערך חמישה-עשר בלוקים."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Mil gracias.",
+              "he": "תודה רבה.",
+              "ok": true
+            },
+            {
+              "es": "Perdón, no tengo hambre.",
+              "he": "סליחה, אני לא רעב.",
+              "ok": false
+            },
+            {
+              "es": "Nos vemos ayer.",
+              "he": "נתראה אתמול.",
+              "ok": false,
+              "why": "ayer זה אתמול."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "verduleria",
+    "title": "בירקן",
+    "character": {
+      "name": "Doña Rosa",
+      "emoji": "🍅",
+      "role": "מוכרת ירקות"
+    },
+    "steps": [
+      {
+        "npc": {
+          "es": "Hola, querido. ¿Qué vas a llevar?",
+          "he": "שלום, יקירי. מה תיקח?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Un kilo de tomates y dos paltas.",
+              "he": "קילו עגבניות ושני אבוקדו.",
+              "ok": true
+            },
+            {
+              "es": "Un boleto para el tren.",
+              "he": "כרטיס לרכבת.",
+              "ok": false,
+              "why": "זה ירקן, לא תחנת רכבת."
+            },
+            {
+              "es": "Voy a llevar a mi hermana al cine.",
+              "he": "אני אקח את אחותי לקולנוע.",
+              "ok": false,
+              "why": "llevar כאן זה לקנות, לא להסיע מישהו 😉"
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Las paltas están buenísimas hoy. ¿Algo más?",
+          "he": "האבוקדו מעולה היום. עוד משהו?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "No, nada más. ¿Cuánto es?",
+              "he": "לא, זה הכול. כמה זה?",
+              "ok": true
+            },
+            {
+              "es": "Sí, estoy muy cansado.",
+              "he": "כן, אני מאוד עייף.",
+              "ok": false
+            },
+            {
+              "es": "No, nunca llego tarde.",
+              "he": "לא, אני אף פעם לא מאחר.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Son cuatro mil doscientos.",
+          "he": "זה ארבעת אלפים מאתיים."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Tomá, acá tenés cinco mil.",
+              "he": "הנה, קחי חמשת אלפים.",
+              "ok": true
+            },
+            {
+              "es": "Tomá, acá tenés un mapa.",
+              "he": "הנה, קחי מפה.",
+              "ok": false
+            },
+            {
+              "es": "Esperá un minuto, me voy a dormir.",
+              "he": "חכי דקה, אני הולך לישון.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Ochocientos de vuelto. ¡Que lo disfrutes!",
+          "he": "שמונה מאות עודף. תהנה!"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¡Gracias, Rosa! Hasta la próxima.",
+              "he": "תודה, רוסה! עד הפעם הבאה.",
+              "ok": true
+            },
+            {
+              "es": "¡Buenas noches, mamá!",
+              "he": "לילה טוב, אמא!",
+              "ok": false
+            },
+            {
+              "es": "¿Me pasás la sal?",
+              "he": "תעבירי לי את המלח?",
+              "ok": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "fiesta",
+    "title": "במסיבה",
+    "character": {
+      "name": "Sofi",
+      "emoji": "🎉",
+      "role": "בחורה במסיבה"
+    },
+    "steps": [
+      {
+        "npc": {
+          "es": "¡Hola! No te conozco, ¿cómo te llamás?",
+          "he": "היי! אני לא מכירה אותך, איך קוראים לך?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Soy Dani, ¿y vos?",
+              "he": "אני דני, ואת?",
+              "ok": true
+            },
+            {
+              "es": "Tengo dos hermanos.",
+              "he": "יש לי שני אחים.",
+              "ok": false
+            },
+            {
+              "es": "Está a dos cuadras.",
+              "he": "זה במרחק שני בלוקים.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Sofi, un gusto. ¿De dónde sos? Tenés un acento raro.",
+          "he": "סופי, נעים מאוד. מאיפה אתה? יש לך מבטא מוזר."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Soy de Israel, estoy aprendiendo español.",
+              "he": "אני מישראל, אני לומד ספרדית.",
+              "ok": true
+            },
+            {
+              "es": "Soy de la cocina.",
+              "he": "אני מהמטבח.",
+              "ok": false
+            },
+            {
+              "es": "Estoy en el baño.",
+              "he": "אני בשירותים.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "¡Qué copado! ¿Y hace cuánto estás en Buenos Aires?",
+          "he": "איזה מגניב! וכמה זמן אתה בבואנוס איירס?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Hace dos semanas. Me encanta la ciudad.",
+              "he": "כבר שבועיים. אני מת על העיר.",
+              "ok": true
+            },
+            {
+              "es": "A las ocho de la mañana.",
+              "he": "בשמונה בבוקר.",
+              "ok": false,
+              "why": "היא שאלה כמה זמן, לא באיזו שעה."
+            },
+            {
+              "es": "Con mi perro Toto.",
+              "he": "עם הכלב שלי טוטו.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "¿Querés que te pase mi Instagram? Así salimos con mis amigos.",
+          "he": "רוצה שאשלח לך את האינסטגרם שלי? ככה נצא עם החברים שלי."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¡Dale, buenísimo!",
+              "he": "יאללה, מעולה!",
+              "ok": true
+            },
+            {
+              "es": "No entiendo, ¿qué hora es?",
+              "he": "אני לא מבין, מה השעה?",
+              "ok": false
+            },
+            {
+              "es": "Dale, un kilo de tomates.",
+              "he": "יאללה, קילו עגבניות.",
+              "ok": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "direcciones",
+    "title": "שואלים את הדרך",
+    "character": {
+      "name": "Don Carlos",
+      "emoji": "🗺️",
+      "role": "אדון ברחוב"
+    },
+    "steps": [
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Perdón, ¿sabe dónde está la estación de subte?",
+              "he": "סליחה, אתה יודע איפה תחנת הרכבת התחתית?",
+              "ok": true
+            },
+            {
+              "es": "Perdón, ¿sabe cuántos años tiene?",
+              "he": "סליחה, אתה יודע בן כמה אתה?",
+              "ok": false
+            },
+            {
+              "es": "Perdón, ¿me presta su auto?",
+              "he": "סליחה, תשאיל לי את המכונית שלך?",
+              "ok": false
+            }
+          ],
+          "prompt": "שאל איפה תחנת הרכבת התחתית"
+        }
+      },
+      {
+        "npc": {
+          "es": "Sí, seguí derecho dos cuadras y doblá a la izquierda.",
+          "he": "כן, תמשיך ישר שני בלוקים ותפנה שמאלה."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¿Dos cuadras y después a la izquierda?",
+              "he": "שני בלוקים ואז שמאלה?",
+              "ok": true
+            },
+            {
+              "es": "¿Tres cuadras y a la derecha?",
+              "he": "שלושה בלוקים וימינה?",
+              "ok": false,
+              "why": "הוא אמר dos (שניים) ו-izquierda (שמאלה)."
+            },
+            {
+              "es": "¿Dos cafés y después la cuenta?",
+              "he": "שני קפה ואז החשבון?",
+              "ok": false
+            }
+          ],
+          "prompt": "וודא שהבנת"
+        }
+      },
+      {
+        "npc": {
+          "es": "Exacto. Está en la esquina, al lado de una farmacia.",
+          "he": "בדיוק. זה בפינה, ליד בית מרקחת."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Perfecto, muchas gracias.",
+              "he": "מצוין, תודה רבה.",
+              "ok": true
+            },
+            {
+              "es": "No, gracias, no necesito remedios.",
+              "he": "לא תודה, אני לא צריך תרופות.",
+              "ok": false,
+              "why": "הוא רק הזכיר את בית המרקחת כנקודת ציון."
+            },
+            {
+              "es": "¡Qué lástima!",
+              "he": "איזה חבל!",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "De nada. ¡Suerte!",
+          "he": "אין בעד מה. בהצלחה!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "farmacia",
+    "title": "בבית המרקחת",
+    "character": {
+      "name": "Laura",
+      "emoji": "💊",
+      "role": "רוקחת"
+    },
+    "steps": [
+      {
+        "npc": {
+          "es": "Buenas tardes, ¿en qué te puedo ayudar?",
+          "he": "צהריים טובים, במה אני יכולה לעזור?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Me duele mucho la cabeza.",
+              "he": "כואב לי מאוד הראש.",
+              "ok": true
+            },
+            {
+              "es": "Me gusta mucho la cabeza.",
+              "he": "אני מאוד אוהב את הראש.",
+              "ok": false,
+              "why": "me gusta זה אני אוהב. כאב זה me duele."
+            },
+            {
+              "es": "Quiero un cortado con medialuna.",
+              "he": "אני רוצה קורטדו עם קרואסון.",
+              "ok": false
+            }
+          ],
+          "prompt": "תגיד שכואב לך הראש"
+        }
+      },
+      {
+        "npc": {
+          "es": "¿Desde cuándo te duele?",
+          "he": "ממתי זה כואב לך?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Desde ayer a la noche.",
+              "he": "מאתמול בערב.",
+              "ok": true
+            },
+            {
+              "es": "Desde Israel.",
+              "he": "מישראל.",
+              "ok": false
+            },
+            {
+              "es": "Con leche, por favor.",
+              "he": "עם חלב, בבקשה.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Te doy un ibuprofeno. Tomá uno cada ocho horas.",
+          "he": "אני נותנת לך איבופרופן. קח אחד כל שמונה שעות."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¿Cada ocho horas? Bárbaro, gracias.",
+              "he": "כל שמונה שעות? מצוין, תודה.",
+              "ok": true
+            },
+            {
+              "es": "¿Cada ocho años?",
+              "he": "כל שמונה שנים?",
+              "ok": false,
+              "why": "horas זה שעות, años זה שנים."
+            },
+            {
+              "es": "¿Ocho pastillas ahora?",
+              "he": "שמונה כדורים עכשיו?",
+              "ok": false
+            }
+          ],
+          "prompt": "וודא שהבנת"
+        }
+      },
+      {
+        "npc": {
+          "es": "Exacto. Si no mejorás, andá al médico.",
+          "he": "בדיוק. אם לא ישתפר, לך לרופא."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Dale, lo voy a hacer.",
+              "he": "בסדר, אני אעשה את זה.",
+              "ok": true
+            },
+            {
+              "es": "Dale, voy a la playa.",
+              "he": "יאללה, אני הולך לים.",
+              "ok": false
+            },
+            {
+              "es": "No, el médico es mi tío.",
+              "he": "לא, הרופא הוא הדוד שלי.",
+              "ok": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "asado",
+    "title": "מתכננים את סוף השבוע",
+    "character": {
+      "name": "Nico",
+      "emoji": "🔥",
+      "role": "חבר"
+    },
+    "steps": [
+      {
+        "npc": {
+          "es": "Che, ¿qué hacés el sábado?",
+          "he": "אחי, מה אתה עושה בשבת?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Nada, ¿por? ¿Tenés algún plan?",
+              "he": "כלום, למה? יש לך תוכנית?",
+              "ok": true
+            },
+            {
+              "es": "Hago un kilo de tomates.",
+              "he": "אני עושה קילו עגבניות.",
+              "ok": false
+            },
+            {
+              "es": "El sábado es un día.",
+              "he": "שבת היא יום.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Vamos a hacer un asado en lo de mi viejo. ¿Te sumás?",
+          "he": "אנחנו עושים אסאדו אצל אבא שלי. מצטרף?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¡Obvio! ¿Llevo algo?",
+              "he": "ברור! להביא משהו?",
+              "ok": true
+            },
+            {
+              "es": "No, mi viejo es muy viejo.",
+              "he": "לא, הזקן שלי מאוד זקן.",
+              "ok": false,
+              "why": "mi viejo זה סלנג ל'אבא שלי'. הוא הזמין אותך 🙂"
+            },
+            {
+              "es": "Sí, me sumo al colectivo.",
+              "he": "כן, אני מצטרף לאוטובוס.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Traé algo para tomar, el resto lo ponemos nosotros.",
+          "he": "תביא משהו לשתות, את השאר אנחנו נדאג."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Perfecto, llevo un vino. ¿A qué hora?",
+              "he": "מעולה, אני מביא יין. באיזו שעה?",
+              "ok": true
+            },
+            {
+              "es": "Perfecto, llevo a mi gato.",
+              "he": "מעולה, אני מביא את החתול שלי.",
+              "ok": false
+            },
+            {
+              "es": "No tomo nada nunca.",
+              "he": "אני אף פעם לא שותה כלום.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Tipo una del mediodía. Te paso la dirección.",
+          "he": "בערך באחת בצהריים. אשלח לך את הכתובת."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Genial, nos vemos el sábado.",
+              "he": "מעולה, נתראה בשבת.",
+              "ok": true
+            },
+            {
+              "es": "Genial, nos vemos ayer.",
+              "he": "מעולה, נתראה אתמול.",
+              "ok": false,
+              "why": "ayer זה אתמול."
+            },
+            {
+              "es": "Genial, buenas noches.",
+              "he": "מעולה, לילה טוב.",
+              "ok": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "depto",
+    "title": "מחפשים דירה",
+    "character": {
+      "name": "Claudia",
+      "emoji": "🏢",
+      "role": "מתווכת"
+    },
+    "steps": [
+      {
+        "npc": {
+          "es": "Hola, ¿venís por el departamento?",
+          "he": "שלום, באת בשביל הדירה?"
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Sí, lo vi en internet. ¿Puedo verlo?",
+              "he": "כן, ראיתי אותה באינטרנט. אפשר לראות?",
+              "ok": true
+            },
+            {
+              "es": "Sí, vengo por el colectivo.",
+              "he": "כן, באתי באוטובוס.",
+              "ok": false,
+              "why": "por כאן זה 'בשביל'. היא שאלה אם באת בשביל הדירה."
+            },
+            {
+              "es": "No, vengo por el museo.",
+              "he": "לא, באתי בשביל המוזיאון.",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Claro, pasá. Tiene dos ambientes y un balcón.",
+          "he": "בטח, היכנס. יש בה שני חדרים ומרפסת."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "¡Qué lindo! ¿Cuánto es el alquiler por mes?",
+              "he": "איזה יפה! כמה שכר הדירה לחודש?",
+              "ok": true
+            },
+            {
+              "es": "¿Cuántos años tiene el balcón?",
+              "he": "בת כמה המרפסת?",
+              "ok": false
+            },
+            {
+              "es": "¿Me traés la cuenta?",
+              "he": "תביאי לי את החשבון?",
+              "ok": false
+            }
+          ],
+          "prompt": "שאל כמה עולה השכירות"
+        }
+      },
+      {
+        "npc": {
+          "es": "Son quinientos mil por mes, más expensas.",
+          "he": "חמש מאות אלף לחודש, ועוד דמי ועד בית."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Mmm, es un poco caro. ¿Se puede negociar?",
+              "he": "ממ, זה קצת יקר. אפשר להתמקח?",
+              "ok": true
+            },
+            {
+              "es": "Mmm, es muy barato, quiero pagar más.",
+              "he": "ממ, זה זול מדי, אני רוצה לשלם יותר.",
+              "ok": false
+            },
+            {
+              "es": "Mmm, hace frío. ¿Tenés un vaso?",
+              "he": "ממ, קר. יש לך כוס?",
+              "ok": false
+            }
+          ]
+        }
+      },
+      {
+        "npc": {
+          "es": "Puedo hablar con el dueño. Te aviso mañana.",
+          "he": "אני יכולה לדבר עם הבעלים. אעדכן אותך מחר."
+        }
+      },
+      {
+        "you": {
+          "options": [
+            {
+              "es": "Buenísimo, espero tu mensaje.",
+              "he": "מעולה, מחכה להודעה שלך.",
+              "ok": true
+            },
+            {
+              "es": "Buenísimo, te espero en la playa.",
+              "he": "מעולה, מחכה לך בחוף.",
+              "ok": false
+            },
+            {
+              "es": "No, mañana no puedo respirar.",
+              "he": "לא, מחר אני לא יכול לנשום.",
+              "ok": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -3,7 +3,7 @@
 ## Goal
 A mobile-first PWA for a native Hebrew speaker to learn everyday **Argentine (Rioplatense) Spanish** in 10–15 minutes a day. The learner already has some basics. Personal use first; may be opened to others later.
 
-Features: interactive, tap-only lessons (no typing by default; typing and dictation can be turned on in settings) that teach 6 words in groups of 3 and mix exercise types (multiple choice both ways, listen and choose, match pairs, build a sentence from word tiles, build the sentence you hear, fill in the blank); wrong answers repeat at the end of the session. SM-2 spaced repetition with a daily review in the same mixed exercises. Pronunciation via the Web Speech API. Present-tense conjugation practice. Points (XP), a daily goal, streak, sounds (can be muted).
+Features: interactive, tap-only lessons (no typing by default; typing and dictation can be turned on in settings) that teach 6 words in groups of 3 and mix exercise types (multiple choice both ways, listen and choose, match pairs, build a sentence from word tiles, build the sentence you hear, fill in the blank); wrong answers repeat at the end of the session. SM-2 spaced repetition with a daily review in the same mixed exercises. Pronunciation via the Web Speech API. Chat-style conversations with characters (src/content/conversations.json): pick the right reply, wrong picks explain why. Personalization (src/lib/adaptive.ts): word strength from SM-2 state and recent accuracy per skill; weak words get easier exercises and are mixed into new lessons, strong words get harder ones, weak skills get their exercise types more often, and a "personal practice" session targets weak words. Present-tense conjugation practice (multiple choice). Points (XP), a daily goal, streak, sounds (can be muted).
 
 Out of scope for now: accounts, login, backend, payments, AI features. Everything runs locally in the browser.
 
@@ -30,13 +30,14 @@ npm run lint       # oxlint
 ## Folder structure
 ```
 src/
-  content/     learning content as JSON: words/<topic>.json, topics.json, verbs.json, sentences.json (extra sentences per topic).
+  content/     learning content as JSON: words/<topic>.json, topics.json, verbs.json, sentences.json (extra sentences per topic),
+               conversations.json (chat scenes; first option of each reply list is the right one).
                Never hard-code content in components.
   lib/         pure logic with no React (srs, answer checking, exercises + lesson/review builders, session queue,
                progress, storage, speech, sound, dates)
                each module has a *.test.ts next to it
   components/  reusable UI pieces; components/exercises/ has one component per exercise type
-  screens/     full screens (Home, Session, LessonDone, Conjugation, Settings)
+  screens/     full screens (Home, Session, Chat, LessonDone, Conjugation, Settings)
 ```
 
 ## Conventions

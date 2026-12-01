@@ -2,6 +2,7 @@
  * Interactive exercises and the builders that mix them into lessons and reviews.
  * Everything here is pure; the screens in src/components/exercises render and grade them.
  */
+import { STRONG_THRESHOLD, type SkillStats, WEAK_THRESHOLD, weightedOrder } from './adaptive'
 import { type AnswerResult, checkAnswer, normalize } from './answer'
 import { type Sentence, type Word, acceptedAnswers, displaySpanish } from './content'
 import { type Rng, shuffle } from './random'
@@ -197,6 +198,22 @@ export interface BuildOptions {
   sentences?: readonly Sentence[]
   /** Include exercises that need typing (typing, dictation). Off by default. */
   typing?: boolean
+  /** Recent accuracy per skill: weak skills get their exercise types more often. */
+  skillStats?: SkillStats
+  /** Strength 0..1 of a learned word: weak words get easier exercises, strong words harder ones. */
+  strengthOf?: (wordId: string) => number | undefined
+}
+
+const EASY = ['choice-es-he', 'listen', 'choice-he-es', 'fill']
+const HARD = ['listen-build', 'build', 'fill', 'choice-he-es', 'dictation', 'typing']
+
+/** Exercise types to use for a word, adapted to its strength. */
+function typesFor(word: Word, base: string[], opts: BuildOptions): string[] {
+  const strength = opts.strengthOf?.(word.id)
+  if (strength === undefined) return base
+  if (strength < WEAK_THRESHOLD) return EASY
+  if (strength >= STRONG_THRESHOLD) return HARD
+  return base
 }
 
 /** Up to `count` sentence-building exercises from topic sentences of the given words' topics. */
@@ -236,9 +253,13 @@ function practiceFor(word: Word, pool: readonly Word[], type: string, rng: Rng, 
 }
 
 /** Tries `types` starting at `start`, returning the first exercise that can be built. */
-function rotate(word: Word, pool: readonly Word[], types: string[], start: number, rng: Rng, opts: BuildOptions): Exercise {
-  for (let i = 0; i < types.length; i++) {
-    const ex = practiceFor(word, pool, types[(start + i) % types.length], rng, opts)
+function rotate(word: Word, pool: readonly Word[], baseTypes: string[], start: number, rng: Rng, opts: BuildOptions): Exercise {
+  const types = typesFor(word, baseTypes, opts)
+  const order = opts.skillStats
+    ? weightedOrder(types, opts.skillStats, rng)
+    : types.map((_, i) => types[(start + i) % types.length])
+  for (const type of order) {
+    const ex = practiceFor(word, pool, type, rng, opts)
     if (ex) return ex
   }
   return makeChoice(word, pool, 'he-es', rng)
@@ -253,7 +274,13 @@ const CONSOLIDATE = ['build', 'fill', 'listen-build', 'typing', 'choice-he-es', 
  * the group gets a listening check and a matching game, and the lesson ends with
  * one varied exercise per word and a final matching game.
  */
-export function buildLesson(newWords: readonly Word[], pool: readonly Word[], opts: BuildOptions): Exercise[] {
+export function buildLesson(
+  newWords: readonly Word[],
+  pool: readonly Word[],
+  opts: BuildOptions,
+  /** Earlier words the learner struggles with, mixed into the lesson for extra practice. */
+  weakWords: readonly Word[] = [],
+): Exercise[] {
   const rng = opts.rng ?? Math.random
   const out: Exercise[] = []
   const seen: Word[] = []
@@ -269,6 +296,10 @@ export function buildLesson(newWords: readonly Word[], pool: readonly Word[], op
     if (seen.length >= 3) out.push({ type: 'match', words: shuffle(seen, rng).slice(0, MATCH_MAX) })
   }
   shuffle(newWords, rng).forEach((word, i) => out.push(rotate(word, pool, CONSOLIDATE, i, rng, opts)))
+  weakWords.forEach((word, i) => {
+    const at = Math.min(out.length, Math.floor(((i + 1) * out.length) / (weakWords.length + 1)))
+    out.splice(at, 0, rotate(word, pool, EASY, i, rng, opts))
+  })
   out.push(...topicSentenceBuilds(newWords, pool, opts, 2, rng))
   if (newWords.length >= 3) out.push({ type: 'match', words: shuffle(newWords, rng).slice(0, MATCH_MAX) })
   return out

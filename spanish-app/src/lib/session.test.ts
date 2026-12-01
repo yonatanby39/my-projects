@@ -25,6 +25,11 @@ describe('session', () => {
     expect(s.firstTryCorrect).toBe(2)
     expect(s.gradedCount).toBe(2)
     expect(s.mistakes).toEqual({})
+    expect(s.skillResults).toEqual([
+      { skill: 'writing', correct: true },
+      { skill: 'writing', correct: true },
+      { skill: 'vocab', correct: true },
+    ])
   })
 
   it('repeats a wrong exercise at the end until it is right', () => {

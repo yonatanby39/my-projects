@@ -1,10 +1,14 @@
 import { useState } from 'react'
 import { type ConjugationQuestion, buildDrill } from './lib/conjugation'
 import { type Word, persons, sentences, verbs, words, wordsById } from './lib/content'
+import { practiceWordIds, recordSkill, wordStrength, weakWordIds } from './lib/adaptive'
 import { buildLesson, buildReview } from './lib/exercises'
 import { addXp, dueWordIds, learnWords, nextNewWordIds, recordPractice, reviewWord, xpToday } from './lib/progress'
+import { isDue } from './lib/srs'
 import { type Session as SessionState, XP_LESSON_BONUS, XP_REVIEW_BONUS } from './lib/session'
 import { speechSupported } from './lib/speech'
+import { type Conversation, XP_CONVERSATION_BONUS, XP_PER_TURN } from './lib/conversation'
+import { Chat } from './screens/Chat'
 import { Conjugation } from './screens/Conjugation'
 import { ConjugationDone } from './screens/ConjugationDone'
 import { Home } from './screens/Home'
@@ -17,15 +21,16 @@ const LESSON_SIZE = 6
 const DRILL_SIZE = 10
 const allWordIds = words.map((w) => w.id)
 
-type Mode = 'lesson' | 'review'
+type Mode = 'lesson' | 'review' | 'practice' | 'chat'
 
 type Screen =
   | { name: 'home' }
-  | { name: 'session'; mode: Mode; words: Word[]; key: number }
+  | { name: 'session'; mode: Mode; words: Word[]; extra: Word[]; key: number }
   | { name: 'done'; mode: Mode; xp: number; accuracy: number; missed: string[] }
   | { name: 'conjugation'; questions: ConjugationQuestion[] }
   | { name: 'conjugationDone'; correct: number; total: number }
   | { name: 'settings' }
+  | { name: 'chat'; conversation: Conversation; key: number }
 
 export default function App() {
   const [state, update] = useAppState()
@@ -34,53 +39,103 @@ export default function App() {
   const startDrill = () => setScreen({ name: 'conjugation', questions: buildDrill(verbs, persons, DRILL_SIZE) })
   const { voiceURI, soundOn, dailyGoalXp, typingOn } = state.settings
 
-  const finishSession = (mode: Mode, sessionWords: Word[], s: SessionState) => {
+  const finishSession = (mode: Mode, sessionWords: Word[], extra: Word[], s: SessionState) => {
     const day = today()
     const xp = s.xp + (mode === 'lesson' ? XP_LESSON_BONUS : XP_REVIEW_BONUS)
     update((st) => {
       let next = mode === 'lesson' ? learnWords(st, sessionWords.map((w) => w.id), day) : st
-      for (const w of sessionWords) {
-        const mistakes = s.mistakes[w.id] ?? 0
-        const grade = mistakes === 0 ? 'good' : mode === 'lesson' ? 'hard' : 'again'
-        next = reviewWord(next, w.id, grade, day)
+      // Words this session is about: new words (lesson) or due words (review).
+      if (mode !== 'practice') {
+        for (const w of sessionWords) {
+          const mistakes = s.mistakes[w.id] ?? 0
+          const grade = mistakes === 0 ? 'good' : mode === 'lesson' ? 'hard' : 'again'
+          next = reviewWord(next, w.id, grade, day)
+        }
       }
-      return addXp(next, day, xp)
+      // Extra practice words keep their schedule unless they were missed (or were due anyway).
+      const practiced = mode === 'practice' ? sessionWords : extra
+      for (const w of practiced) {
+        const card = next.cards[w.id]
+        if (!card) continue
+        if (s.mistakes[w.id]) next = reviewWord(next, w.id, 'again', day)
+        else if (isDue(card, day)) next = reviewWord(next, w.id, 'good', day)
+      }
+      let skillStats = next.skillStats
+      for (const r of s.skillResults) skillStats = recordSkill(skillStats, r.skill, r.correct)
+      return addXp({ ...next, skillStats }, day, xp)
     })
     setScreen({
       name: 'done',
       mode,
       xp,
       accuracy: s.gradedCount ? s.firstTryCorrect / s.gradedCount : 1,
-      missed: sessionWords.filter((w) => s.mistakes[w.id]).map((w) => w.id),
+      missed: [...sessionWords, ...extra].filter((w) => s.mistakes[w.id]).map((w) => w.id),
     })
   }
 
   switch (screen.name) {
     case 'session': {
-      const opts = { audio: speechSupported(), sentences, typing: typingOn }
+      const opts = {
+        audio: speechSupported(),
+        sentences,
+        typing: typingOn,
+        skillStats: state.skillStats,
+        strengthOf: (id: string) => (state.cards[id] ? wordStrength(state.cards[id]) : undefined),
+      }
       return (
         <Session
           key={screen.key}
           exercises={
-            screen.mode === 'lesson' ? buildLesson(screen.words, words, opts) : buildReview(screen.words, words, opts)
+            screen.mode === 'lesson'
+              ? buildLesson(screen.words, words, opts, screen.extra)
+              : buildReview(screen.words, words, opts)
           }
           voiceURI={voiceURI}
           soundOn={soundOn}
           onExit={goHome}
-          onFinish={(s) => finishSession(screen.mode, screen.words, s)}
+          onFinish={(s) => finishSession(screen.mode, screen.words, screen.extra, s)}
         />
       )
     }
     case 'done':
       return (
         <LessonDone
-          title={screen.mode === 'lesson' ? 'סיימת את השיעור!' : 'סיימת את החזרה!'}
+          title={{ lesson: 'סיימת את השיעור!', review: 'סיימת את החזרה!', practice: 'סיימת את התרגול האישי!', chat: 'סיימת את השיחה!' }[screen.mode]}
           xp={screen.xp}
           accuracy={screen.accuracy}
           missed={screen.missed}
           goalXp={dailyGoalXp}
           xpToday={xpToday(state, today())}
           onHome={goHome}
+        />
+      )
+    case 'chat':
+      return (
+        <Chat
+          key={screen.key}
+          conversation={screen.conversation}
+          voiceURI={voiceURI}
+          soundOn={soundOn}
+          onExit={goHome}
+          onFinish={({ xp, mistakes, turns }) => {
+            const day = today()
+            const id = screen.conversation.id
+            const firstTry = Math.max(0, (xp - XP_CONVERSATION_BONUS) / XP_PER_TURN)
+            update((st) => {
+              const prev = st.conversations[id]
+              let skillStats = st.skillStats
+              for (let i = 0; i < turns; i++) skillStats = recordSkill(skillStats, 'conversation', i < firstTry)
+              const conversations = {
+                ...st.conversations,
+                [id]: {
+                  completed: (prev?.completed ?? 0) + 1,
+                  bestMistakes: Math.min(prev?.bestMistakes ?? Infinity, mistakes),
+                },
+              }
+              return addXp({ ...st, skillStats, conversations }, day, xp)
+            })
+            setScreen({ name: 'done', mode: 'chat', xp, accuracy: turns ? firstTry / turns : 1, missed: [] })
+          }}
         />
       )
     case 'conjugation':
@@ -112,14 +167,17 @@ export default function App() {
       )
     case 'home': {
       const nextIds = nextNewWordIds(state, allWordIds, LESSON_SIZE)
-      const start = (mode: Mode, ids: string[]) =>
-        setScreen({ name: 'session', mode, words: ids.flatMap((id) => wordsById.get(id) ?? []), key: Date.now() })
+      const toWords = (ids: string[]) => ids.flatMap((id) => wordsById.get(id) ?? [])
+      const start = (mode: Mode, ids: string[], extraIds: string[] = []) =>
+        setScreen({ name: 'session', mode, words: toWords(ids), extra: toWords(extraIds), key: Date.now() })
       return (
         <Home
           state={state}
           today={today()}
           newWordsAvailable={nextIds.length}
-          onStartLesson={() => start('lesson', nextIds)}
+          onStartLesson={() => start('lesson', nextIds, weakWordIds(state.cards, 3))}
+          onStartPractice={() => start('practice', practiceWordIds(state.cards, 10, Math.random))}
+          onStartChat={(conversation) => setScreen({ name: 'chat', conversation, key: Date.now() })}
           onStartReview={() => start('review', dueWordIds(state, today()))}
           onStartConjugation={startDrill}
           onOpenSettings={() => setScreen({ name: 'settings' })}
