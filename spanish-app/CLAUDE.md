@@ -3,7 +3,7 @@
 ## Goal
 A mobile-first PWA for a native Hebrew speaker to learn everyday **Argentine (Rioplatense) Spanish** in 10–15 minutes a day. The learner already has some basics. Personal use first; may be opened to others later.
 
-Features: interactive lessons that teach 6 words in groups of 3 and mix exercise types (multiple choice both ways, listen and choose, typing, dictation, match pairs, build a sentence from word tiles, fill in the blank); wrong answers repeat at the end of the session. SM-2 spaced repetition with a daily review in the same mixed exercises. Pronunciation via the Web Speech API. Present-tense conjugation practice. Points (XP), a daily goal, streak, sounds (can be muted).
+Features: interactive, tap-only lessons (no typing by default; typing and dictation can be turned on in settings) that teach 6 words in groups of 3 and mix exercise types (multiple choice both ways, listen and choose, match pairs, build a sentence from word tiles, build the sentence you hear, fill in the blank); wrong answers repeat at the end of the session. SM-2 spaced repetition with a daily review in the same mixed exercises. Pronunciation via the Web Speech API. Present-tense conjugation practice. Points (XP), a daily goal, streak, sounds (can be muted).
 
 Out of scope for now: accounts, login, backend, payments, AI features. Everything runs locally in the browser.
 

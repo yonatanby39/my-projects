@@ -29,6 +29,8 @@ export interface Settings {
   soundOn: boolean
   /** Daily points goal. */
   dailyGoalXp: number
+  /** Include exercises that need typing. Off by default (tap-only practice). */
+  typingOn: boolean
 }
 
 export interface AppState {
@@ -47,7 +49,7 @@ export function defaultState(): AppState {
     cards: {},
     streak: { current: 0, longest: 0, lastActiveDate: null },
     daily: {},
-    settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50 },
+    settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50, typingOn: false },
   }
 }
 

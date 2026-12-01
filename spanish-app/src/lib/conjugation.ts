@@ -40,3 +40,13 @@ export function checkConjugation(q: ConjugationQuestion, input: string): AnswerR
   const withPronoun = OPTIONAL_PRONOUNS[q.person.key].map((p) => `${p} ${form}`)
   return checkAnswer(input, [form, ...withPronoun])
 }
+
+/** Multiple-choice options: the correct form plus other present forms of the same verb. */
+export function conjugationOptions(q: ConjugationQuestion, rng: Rng = Math.random, count = 4): string[] {
+  const correct = expectedForm(q)
+  const others = shuffle(
+    [...new Set(Object.values(q.verb.present))].filter((f) => f !== correct),
+    rng,
+  ).slice(0, count - 1)
+  return shuffle([correct, ...others], rng)
+}

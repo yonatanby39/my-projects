@@ -5,13 +5,15 @@ interface Props {
   voiceURI: string | null
   soundOn: boolean
   onChangeSound: (on: boolean) => void
+  typingOn: boolean
+  onChangeTyping: (on: boolean) => void
   onChangeVoice: (voiceURI: string | null) => void
   onBack: () => void
 }
 
 const SAMPLE = '¡Hola, che! ¿Cómo andás? Vos tenés razón.'
 
-export function Settings({ voiceURI, soundOn, onChangeSound, onChangeVoice, onBack }: Props) {
+export function Settings({ voiceURI, soundOn, onChangeSound, typingOn, onChangeTyping, onChangeVoice, onBack }: Props) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [loaded, setLoaded] = useState(false)
 
@@ -91,6 +93,18 @@ export function Settings({ voiceURI, soundOn, onChangeSound, onChangeVoice, onBa
             type="checkbox"
             checked={soundOn}
             onChange={(e) => onChangeSound(e.target.checked)}
+            className="h-7 w-7 accent-orange-500"
+          />
+        </label>
+        <label className="mt-2 flex min-h-12 items-center justify-between gap-3 border-t border-slate-100 pt-2">
+          <span>
+            <span className="block text-lg font-semibold">תרגילי הקלדה</span>
+            <span className="block text-sm text-slate-500">כבוי: כל התרגול בלחיצות בלבד</span>
+          </span>
+          <input
+            type="checkbox"
+            checked={typingOn}
+            onChange={(e) => onChangeTyping(e.target.checked)}
             className="h-7 w-7 accent-orange-500"
           />
         </label>

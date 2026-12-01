@@ -1,14 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { gradeBuild } from '../../lib/exercises'
+import { speak } from '../../lib/speech'
+import { BigSpeaker } from './Listen'
 import { Prompt } from './Prompt'
 import { CheckButton } from './Typing'
 import type { ExerciseProps } from './types'
 
 /** Tap Spanish word tiles in order to translate a Hebrew sentence. */
-export function Build({ exercise, result, onAnswer }: ExerciseProps<'build'>) {
+export function Build({ exercise, voiceURI, result, onAnswer }: ExerciseProps<'build'>) {
   // Indexes into exercise.tiles, in the order the learner placed them.
   const [placed, setPlaced] = useState<number[]>([])
   const locked = !!result
+  const listen = !!exercise.listen
+  useEffect(() => {
+    if (listen) void speak(exercise.sentence.es, voiceURI)
+  }, [listen, exercise.sentence.es, voiceURI])
 
   const tile = (i: number, inAnswer: boolean) => (
     <button
@@ -23,10 +29,14 @@ export function Build({ exercise, result, onAnswer }: ExerciseProps<'build'>) {
   )
 
   return (
-    <Prompt title="תרגם את המשפט">
-      <div className="rounded-3xl bg-white p-5 shadow-sm">
-        <p className="text-2xl font-semibold">{exercise.sentence.he}</p>
-      </div>
+    <Prompt title={listen ? 'בנה את המשפט ששמעת' : 'תרגם את המשפט'}>
+      {listen ? (
+        <BigSpeaker text={exercise.sentence.es} voiceURI={voiceURI} />
+      ) : (
+        <div className="rounded-3xl bg-white p-5 shadow-sm">
+          <p className="text-2xl font-semibold">{exercise.sentence.he}</p>
+        </div>
+      )}
       <div
         dir="ltr"
         className={`flex min-h-28 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed p-3 ${

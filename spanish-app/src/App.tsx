@@ -32,7 +32,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const goHome = () => setScreen({ name: 'home' })
   const startDrill = () => setScreen({ name: 'conjugation', questions: buildDrill(verbs, persons, DRILL_SIZE) })
-  const { voiceURI, soundOn, dailyGoalXp } = state.settings
+  const { voiceURI, soundOn, dailyGoalXp, typingOn } = state.settings
 
   const finishSession = (mode: Mode, sessionWords: Word[], s: SessionState) => {
     const day = today()
@@ -57,7 +57,7 @@ export default function App() {
 
   switch (screen.name) {
     case 'session': {
-      const opts = { audio: speechSupported(), sentences }
+      const opts = { audio: speechSupported(), sentences, typing: typingOn }
       return (
         <Session
           key={screen.key}
@@ -88,6 +88,7 @@ export default function App() {
         <Conjugation
           questions={screen.questions}
           voiceURI={voiceURI}
+          typing={typingOn}
           onExit={goHome}
           onFinish={(correct) => {
             update((s) => addXp(recordPractice(s, today()), today(), correct * 2))
@@ -102,6 +103,8 @@ export default function App() {
         <Settings
           voiceURI={voiceURI}
           soundOn={soundOn}
+          typingOn={typingOn}
+          onChangeTyping={(on) => update((s) => ({ ...s, settings: { ...s.settings, typingOn: on } }))}
           onChangeVoice={(v) => update((s) => ({ ...s, settings: { ...s.settings, voiceURI: v } }))}
           onChangeSound={(on) => update((s) => ({ ...s, settings: { ...s.settings, soundOn: on } }))}
           onBack={goHome}

@@ -22,7 +22,15 @@ export type Exercise =
   /** Match Spanish and Hebrew pairs. */
   | { type: 'match'; words: Word[] }
   /** Translate a Hebrew sentence by tapping Spanish word tiles in order. `word` is absent for topic sentences. */
-  | { type: 'build'; word?: Word; sentence: { es: string; he: string }; answer: string[]; tiles: string[] }
+  | {
+      type: 'build'
+      word?: Word
+      sentence: { es: string; he: string }
+      answer: string[]
+      tiles: string[]
+      /** Listening variant: the sentence is played, not shown in Hebrew. */
+      listen?: boolean
+    }
   /** Pick the missing word in a Spanish sentence. */
   | { type: 'fill'; word: Word; sentence: { es: string; he: string }; before: string; after: string; answer: string; options: string[] }
 
@@ -88,8 +96,9 @@ export function makeListen(word: Word, pool: readonly Word[], rng: Rng): Exercis
   return { type: 'listen', word, options }
 }
 
-export function makeBuild(word: Word, pool: readonly Word[], rng: Rng): Exercise | null {
-  return makeSentenceBuild({ topic: word.topic, ...word.example }, pool, rng, word)
+export function makeBuild(word: Word, pool: readonly Word[], rng: Rng, listen = false): Exercise | null {
+  const ex = makeSentenceBuild({ topic: word.topic, ...word.example }, pool, rng, word)
+  return ex && ex.type === 'build' && listen ? { ...ex, listen } : ex
 }
 
 /** Sentence building from any sentence; decoy tiles come from example sentences of the same topic. */
@@ -186,6 +195,8 @@ export interface BuildOptions {
   rng?: Rng
   /** Topic sentences for extra sentence-building practice. */
   sentences?: readonly Sentence[]
+  /** Include exercises that need typing (typing, dictation). Off by default. */
+  typing?: boolean
 }
 
 /** Up to `count` sentence-building exercises from topic sentences of the given words' topics. */
@@ -194,12 +205,14 @@ function topicSentenceBuilds(words: readonly Word[], pool: readonly Word[], opts
   const candidates = shuffle((opts.sentences ?? []).filter((s) => topics.has(s.topic)), rng)
   return candidates
     .map((s) => makeSentenceBuild(s, pool, rng))
-    .filter((e): e is Exercise => e !== null)
+    .filter((e): e is Exercise & { type: 'build' } => e !== null)
     .slice(0, count)
+    .map((e, i) => (opts.audio && i % 2 === 1 ? { ...e, listen: true } : e))
 }
 
 /** Practice types used to consolidate or review a word, in rotation. */
-function practiceFor(word: Word, pool: readonly Word[], type: string, rng: Rng, audio: boolean): Exercise | null {
+function practiceFor(word: Word, pool: readonly Word[], type: string, rng: Rng, opts: BuildOptions): Exercise | null {
+  const { audio, typing = false } = opts
   switch (type) {
     case 'choice-es-he':
       return makeChoice(word, pool, 'es-he', rng)
@@ -208,11 +221,13 @@ function practiceFor(word: Word, pool: readonly Word[], type: string, rng: Rng, 
     case 'listen':
       return audio ? makeListen(word, pool, rng) : null
     case 'typing':
-      return { type: 'typing', word }
+      return typing ? { type: 'typing', word } : null
     case 'dictation':
-      return audio ? { type: 'dictation', word } : null
+      return typing && audio ? { type: 'dictation', word } : null
     case 'build':
       return makeBuild(word, pool, rng)
+    case 'listen-build':
+      return audio ? makeBuild(word, pool, rng, true) : null
     case 'fill':
       return makeFill(word, pool, rng)
     default:
@@ -221,17 +236,17 @@ function practiceFor(word: Word, pool: readonly Word[], type: string, rng: Rng, 
 }
 
 /** Tries `types` starting at `start`, returning the first exercise that can be built. */
-function rotate(word: Word, pool: readonly Word[], types: string[], start: number, rng: Rng, audio: boolean): Exercise {
+function rotate(word: Word, pool: readonly Word[], types: string[], start: number, rng: Rng, opts: BuildOptions): Exercise {
   for (let i = 0; i < types.length; i++) {
-    const ex = practiceFor(word, pool, types[(start + i) % types.length], rng, audio)
+    const ex = practiceFor(word, pool, types[(start + i) % types.length], rng, opts)
     if (ex) return ex
   }
-  return { type: 'typing', word }
+  return makeChoice(word, pool, 'he-es', rng)
 }
 
 export const LESSON_GROUP_SIZE = 3
 
-const CONSOLIDATE = ['build', 'fill', 'typing', 'dictation', 'choice-he-es']
+const CONSOLIDATE = ['build', 'fill', 'listen-build', 'typing', 'choice-he-es', 'dictation']
 
 /**
  * A lesson teaches words in small groups: each word is introduced and checked right away,
@@ -253,13 +268,13 @@ export function buildLesson(newWords: readonly Word[], pool: readonly Word[], op
     out.push(opts.audio ? makeListen(listenWord, pool, rng) : makeChoice(listenWord, pool, 'he-es', rng))
     if (seen.length >= 3) out.push({ type: 'match', words: shuffle(seen, rng).slice(0, MATCH_MAX) })
   }
-  shuffle(newWords, rng).forEach((word, i) => out.push(rotate(word, pool, CONSOLIDATE, i, rng, opts.audio)))
+  shuffle(newWords, rng).forEach((word, i) => out.push(rotate(word, pool, CONSOLIDATE, i, rng, opts)))
   out.push(...topicSentenceBuilds(newWords, pool, opts, 2, rng))
   if (newWords.length >= 3) out.push({ type: 'match', words: shuffle(newWords, rng).slice(0, MATCH_MAX) })
   return out
 }
 
-const REVIEW = ['choice-es-he', 'listen', 'typing', 'fill', 'build', 'choice-he-es', 'dictation']
+const REVIEW = ['choice-es-he', 'listen', 'fill', 'build', 'typing', 'listen-build', 'choice-he-es', 'dictation']
 export const REVIEW_MAX_WORDS = 15
 
 /** A review session: one varied exercise per due word, with a matching game after every 5 words. */
@@ -269,7 +284,7 @@ export function buildReview(dueWords: readonly Word[], pool: readonly Word[], op
   const offset = Math.floor(rng() * REVIEW.length)
   const out: Exercise[] = []
   words.forEach((word, i) => {
-    out.push(rotate(word, pool, REVIEW, offset + i, rng, opts.audio))
+    out.push(rotate(word, pool, REVIEW, offset + i, rng, opts))
     if ((i + 1) % MATCH_MAX === 0) out.push({ type: 'match', words: shuffle(words.slice(i + 1 - MATCH_MAX, i + 1), rng) })
   })
   const rest = words.length % MATCH_MAX

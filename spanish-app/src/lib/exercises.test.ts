@@ -118,14 +118,26 @@ describe('lesson builder', () => {
     const types = new Set(lesson.map((e) => e.type))
     expect(types).toContain('match')
     expect(types).toContain('listen')
-    expect(types.size).toBeGreaterThanOrEqual(5)
+    expect(types.size).toBeGreaterThanOrEqual(4)
     expect(lesson.length).toBeGreaterThanOrEqual(18)
     expect(lesson.length).toBeLessThanOrEqual(30)
   })
 
+  it('has no typing exercises unless typing is turned on', () => {
+    const noTyping = [buildLesson(six, words, { audio: true, rng: rng() }), buildReview(words.slice(0, 15), words, { audio: true, rng: rng() })]
+    for (const list of noTyping) expect(list.some((e) => e.type === 'typing' || e.type === 'dictation')).toBe(false)
+    const withTyping = buildReview(words.slice(0, 15), words, { audio: true, rng: rng(), typing: true })
+    expect(withTyping.some((e) => e.type === 'typing')).toBe(true)
+  })
+
+  it('includes listening sentence building when audio is available', () => {
+    const many = buildReview(words.slice(20, 35), words, { audio: true, rng: rng() })
+    expect(many.some((e) => e.type === 'build' && e.listen)).toBe(true)
+  })
+
   it('skips audio exercises without speech', () => {
     const lesson = buildLesson(six, words, { audio: false, rng: rng() })
-    expect(lesson.some((e) => e.type === 'listen' || e.type === 'dictation')).toBe(false)
+    expect(lesson.some((e) => e.type === 'listen' || e.type === 'dictation' || (e.type === 'build' && e.listen))).toBe(false)
   })
 })
 
@@ -141,7 +153,7 @@ describe('review builder', () => {
 
   it('rotates exercise types', () => {
     const review = buildReview(words.slice(30, 40), words, { audio: true, rng: rng() })
-    expect(new Set(review.map((e) => e.type)).size).toBeGreaterThanOrEqual(5)
+    expect(new Set(review.map((e) => e.type)).size).toBeGreaterThanOrEqual(4)
   })
 
   it('shows Spanish with article as the answer for typing', () => {

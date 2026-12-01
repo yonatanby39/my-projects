@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildDrill, checkConjugation, expectedForm } from './conjugation'
+import { buildDrill, checkConjugation, conjugationOptions, expectedForm } from './conjugation'
 import { persons, verbs } from './content'
 import { seededRng } from './random'
 
@@ -37,5 +37,16 @@ describe('checkConjugation', () => {
 
   it('shows the bare form as the expected answer', () => {
     expect(checkConjugation({ verb: tener, person: person('nosotros') }, 'x').expected).toBe('tenemos')
+  })
+})
+
+describe('conjugationOptions', () => {
+  it('gives 4 distinct forms of the same verb including the answer', () => {
+    const q = { verb: tener, person: person('vos') }
+    const opts = conjugationOptions(q, seededRng(5))
+    expect(opts).toHaveLength(4)
+    expect(new Set(opts).size).toBe(4)
+    expect(opts).toContain('tenés')
+    for (const o of opts) expect(Object.values(tener.present)).toContain(o)
   })
 })

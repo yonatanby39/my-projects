@@ -1,26 +1,38 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Es } from '../components/Es'
 import { SpanishInput } from '../components/SpanishInput'
 import { SpeakButton } from '../components/SpeakButton'
 import { VerbTable } from '../components/VerbTable'
 import type { AnswerResult } from '../lib/answer'
-import { type ConjugationQuestion, checkConjugation } from '../lib/conjugation'
+import { type ConjugationQuestion, checkConjugation, conjugationOptions, expectedForm } from '../lib/conjugation'
 
 interface Props {
   questions: ConjugationQuestion[]
   voiceURI: string | null
+  /** Type the answer instead of choosing it. */
+  typing: boolean
   onFinish: (correct: number) => void
   onExit: () => void
 }
 
 const TYPE_LABEL = { regular: 'פועל רגיל', stem: 'שינוי בגזע', irregular: 'פועל חריג' } as const
 
-export function Conjugation({ questions, voiceURI, onFinish, onExit }: Props) {
+export function Conjugation({ questions, voiceURI, typing, onFinish, onExit }: Props) {
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<AnswerResult | null>(null)
   const [correct, setCorrect] = useState(0)
   const q = questions[index]
+  const options = useMemo(() => conjugationOptions(q), [q])
+  const [picked, setPicked] = useState<string | null>(null)
+
+  const choose = (opt: string) => {
+    if (result) return
+    setPicked(opt)
+    const r = checkConjugation(q, opt)
+    setResult(r)
+    if (r.correct) setCorrect((c) => c + 1)
+  }
 
   const check = () => {
     if (!typed.trim()) return
@@ -33,6 +45,7 @@ export function Conjugation({ questions, voiceURI, onFinish, onExit }: Props) {
     if (index === questions.length - 1) return onFinish(correct)
     setIndex((i) => i + 1)
     setTyped('')
+    setPicked(null)
     setResult(null)
   }
 
@@ -74,15 +87,42 @@ export function Conjugation({ questions, voiceURI, onFinish, onExit }: Props) {
         </p>
       </div>
 
-      <SpanishInput
-        value={typed}
-        onChange={setTyped}
-        disabled={!!result}
-        placeholder="הקלד את הצורה הנכונה"
-        onSubmit={() => (result ? next() : check())}
-      />
+      {typing ? (
+        <SpanishInput
+          value={typed}
+          onChange={setTyped}
+          disabled={!!result}
+          placeholder="הקלד את הצורה הנכונה"
+          onSubmit={() => (result ? next() : check())}
+        />
+      ) : (
+        <div dir="ltr" className="grid grid-cols-2 gap-3">
+          {options.map((opt) => {
+            const answer = expectedForm(q)
+            const style = !result
+              ? 'border-slate-200 bg-white'
+              : opt === answer
+                ? 'border-green-500 bg-green-100 text-green-900 animate-pop'
+                : opt === picked
+                  ? 'border-red-400 bg-red-100 text-red-900 animate-shake'
+                  : 'border-slate-200 bg-white opacity-50'
+            return (
+              <button
+                key={opt}
+                type="button"
+                lang="es"
+                disabled={!!result}
+                onClick={() => choose(opt)}
+                className={`min-h-16 rounded-2xl border-2 border-b-4 text-2xl font-semibold active:translate-y-0.5 ${style}`}
+              >
+                {opt}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
-      {!result ? (
+      {!result && !typing ? null : !result ? (
         <button
           type="button"
           disabled={!typed.trim()}
