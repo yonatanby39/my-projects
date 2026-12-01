@@ -34,6 +34,8 @@ export interface Topic {
   order: number
   /** 1 = basics, 2 = everyday expressions and sentences. */
   level: 1 | 2
+  /** 'words' = vocabulary, 'phrases' = expressions and set phrases. Lessons mix the two. */
+  kind: 'words' | 'phrases'
 }
 
 export type PersonKey = 'yo' | 'vos' | 'el' | 'nosotros' | 'ellos'

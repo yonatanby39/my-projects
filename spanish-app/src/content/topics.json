@@ -4,118 +4,167 @@
     "he": "ברכות ונימוסים",
     "es": "Saludos",
     "order": 1,
-    "level": 1
+    "level": 1,
+    "kind": "phrases"
   },
   {
     "id": "family",
     "he": "משפחה ואנשים",
     "es": "Familia y gente",
     "order": 2,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "food",
     "he": "אוכל ושתייה",
     "es": "Comida y bebida",
     "order": 3,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "numbers",
     "he": "מספרים וכמויות",
     "es": "Números",
     "order": 4,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "time",
     "he": "זמן וימים",
     "es": "Tiempo y días",
     "order": 5,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "transport",
     "he": "תחבורה והתמצאות",
     "es": "Transporte",
     "order": 6,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "places",
     "he": "מקומות בעיר",
     "es": "Lugares",
     "order": 7,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "home",
     "he": "בבית",
     "es": "En casa",
     "order": 8,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "describing",
     "he": "תיאורים ותחושות",
     "es": "Descripciones",
     "order": 9,
-    "level": 1
+    "level": 1,
+    "kind": "words"
   },
   {
     "id": "phrases",
     "he": "משפטים שימושיים",
     "es": "Frases útiles",
     "order": 10,
-    "level": 1
+    "level": 1,
+    "kind": "phrases"
   },
   {
     "id": "expressions",
     "he": "ביטויים ארגנטינאיים",
     "es": "Expresiones",
     "order": 11,
-    "level": 2
+    "level": 2,
+    "kind": "phrases"
+  },
+  {
+    "id": "verbs-daily",
+    "he": "פעלים יומיומיים",
+    "es": "Verbos del día a día",
+    "order": 12,
+    "level": 2,
+    "kind": "words"
   },
   {
     "id": "routine",
     "he": "השגרה שלי",
     "es": "Mi rutina",
-    "order": 12,
-    "level": 2
+    "order": 13,
+    "level": 2,
+    "kind": "phrases"
+  },
+  {
+    "id": "shopping",
+    "he": "קניות וכסף",
+    "es": "Compras y plata",
+    "order": 14,
+    "level": 2,
+    "kind": "words"
   },
   {
     "id": "plans",
     "he": "תוכניות ומפגשים",
     "es": "Planes",
-    "order": 13,
-    "level": 2
+    "order": 15,
+    "level": 2,
+    "kind": "phrases"
+  },
+  {
+    "id": "city",
+    "he": "העיר והשכונה",
+    "es": "El barrio",
+    "order": 16,
+    "level": 2,
+    "kind": "words"
   },
   {
     "id": "past",
     "he": "מה עשיתי",
     "es": "¿Qué hiciste?",
-    "order": 14,
-    "level": 2
+    "order": 17,
+    "level": 2,
+    "kind": "phrases"
+  },
+  {
+    "id": "people",
+    "he": "אנשים ואופי",
+    "es": "La gente",
+    "order": 18,
+    "level": 2,
+    "kind": "words"
   },
   {
     "id": "feelings",
     "he": "רגשות ודעות",
     "es": "Sentimientos",
-    "order": 15,
-    "level": 2
+    "order": 19,
+    "level": 2,
+    "kind": "phrases"
   },
   {
     "id": "eating-out",
     "he": "יוצאים לאכול",
     "es": "Salir a comer",
-    "order": 16,
-    "level": 2
+    "order": 20,
+    "level": 2,
+    "kind": "phrases"
   },
   {
     "id": "problems",
     "he": "בעיות וסידורים",
     "es": "Problemas",
-    "order": 17,
-    "level": 2
+    "order": 21,
+    "level": 2,
+    "kind": "phrases"
   }
 ]

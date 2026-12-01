@@ -1,0 +1,162 @@
+[
+  {
+    "es": "laburar",
+    "he": "לעבוד (סלנג)",
+    "example": {
+      "es": "Mañana tengo que laburar temprano.",
+      "he": "מחר אני צריך לעבוד מוקדם."
+    }
+  },
+  {
+    "es": "charlar",
+    "he": "לפטפט, לשוחח",
+    "example": {
+      "es": "Me gusta charlar con mis vecinos.",
+      "he": "אני אוהב לפטפט עם השכנים שלי."
+    }
+  },
+  {
+    "es": "esperar",
+    "he": "לחכות",
+    "example": {
+      "es": "Te espero en la esquina.",
+      "he": "אני מחכה לך בפינה."
+    }
+  },
+  {
+    "es": "buscar",
+    "he": "לחפש",
+    "example": {
+      "es": "Estoy buscando las llaves.",
+      "he": "אני מחפש את המפתחות."
+    }
+  },
+  {
+    "es": "encontrar",
+    "he": "למצוא",
+    "example": {
+      "es": "No encuentro mi celular.",
+      "he": "אני לא מוצא את הטלפון שלי."
+    }
+  },
+  {
+    "es": "llevar",
+    "he": "לקחת (איתי), להביא",
+    "example": {
+      "es": "Llevo el mate al parque.",
+      "he": "אני לוקח את המאטה לפארק."
+    }
+  },
+  {
+    "es": "traer",
+    "he": "להביא",
+    "example": {
+      "es": "¿Me traés un vaso de agua?",
+      "he": "תביא לי כוס מים?"
+    }
+  },
+  {
+    "es": "pagar",
+    "he": "לשלם",
+    "example": {
+      "es": "Pago yo esta vez.",
+      "he": "הפעם אני משלם."
+    }
+  },
+  {
+    "es": "ayudar",
+    "he": "לעזור",
+    "example": {
+      "es": "¿Me podés ayudar con esto?",
+      "he": "אתה יכול לעזור לי עם זה?"
+    }
+  },
+  {
+    "es": "entender",
+    "he": "להבין",
+    "example": {
+      "es": "No entiendo lo que decís.",
+      "he": "אני לא מבין מה אתה אומר."
+    }
+  },
+  {
+    "es": "conocer",
+    "he": "להכיר",
+    "example": {
+      "es": "¿Conocés un buen bar por acá?",
+      "he": "אתה מכיר בר טוב פה?"
+    }
+  },
+  {
+    "es": "probar",
+    "he": "לטעום, לנסות",
+    "example": {
+      "es": "Tenés que probar las medialunas.",
+      "he": "אתה חייב לטעום את הקרואסונים."
+    }
+  },
+  {
+    "es": "dejar",
+    "he": "לעזוב, להשאיר",
+    "example": {
+      "es": "Dejé la campera en el auto.",
+      "he": "השארתי את הג'קט באוטו."
+    }
+  },
+  {
+    "es": "volver",
+    "he": "לחזור",
+    "example": {
+      "es": "Vuelvo a casa a las ocho.",
+      "he": "אני חוזר הביתה בשמונה."
+    }
+  },
+  {
+    "es": "quedarse",
+    "he": "להישאר",
+    "example": {
+      "es": "Hoy me quedo en casa.",
+      "he": "היום אני נשאר בבית."
+    }
+  },
+  {
+    "es": "mudarse",
+    "he": "לעבור דירה",
+    "example": {
+      "es": "Me mudé a Palermo el año pasado.",
+      "he": "עברתי לפלרמו בשנה שעברה."
+    }
+  },
+  {
+    "es": "manejar",
+    "he": "לנהוג",
+    "example": {
+      "es": "No me gusta manejar en el centro.",
+      "he": "אני לא אוהב לנהוג במרכז."
+    }
+  },
+  {
+    "es": "prestar",
+    "he": "להשאיל",
+    "example": {
+      "es": "¿Me prestás tu cargador?",
+      "he": "תשאיל לי את המטען שלך?"
+    }
+  },
+  {
+    "es": "contar",
+    "he": "לספר",
+    "example": {
+      "es": "Contame cómo te fue.",
+      "he": "ספר לי איך היה."
+    }
+  },
+  {
+    "es": "cambiar",
+    "he": "להחליף, לשנות",
+    "example": {
+      "es": "Quiero cambiar dólares a pesos.",
+      "he": "אני רוצה להחליף דולרים לפסו."
+    }
+  }
+]

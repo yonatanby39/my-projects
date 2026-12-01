@@ -42,5 +42,9 @@ export function mergeStates(local: AppState, remote: AppState): AppState {
       completed: Math.max(x.completed, y.completed),
       bestMistakes: Math.min(x.bestMistakes, y.bestMistakes),
     })),
+    stories: mergeRecords(local.stories, remote.stories, (x, y) => ({
+      completed: Math.max(x.completed, y.completed),
+      bestCorrect: Math.max(x.bestCorrect, y.bestCorrect),
+    })),
   }
 }

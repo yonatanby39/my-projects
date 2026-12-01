@@ -22,8 +22,11 @@ export type Exercise =
   | { type: 'dictation'; word: Word }
   /** Match Spanish and Hebrew pairs. */
   | { type: 'match'; words: Word[] }
-  /** Say the word or phrase out loud (speech recognition). */
-  | { type: 'speak'; word: Word }
+  /**
+   * Say Spanish out loud (speech recognition): a word or phrase, a whole sentence, or (echo)
+   * a sentence heard without seeing it.
+   */
+  | { type: 'speak'; word?: Word; text: string; he: string; echo?: boolean }
   /** Translate a Hebrew sentence by tapping Spanish word tiles in order. `word` is absent for topic sentences. */
   | {
       type: 'build'
@@ -104,6 +107,15 @@ export function makeBuild(word: Word, pool: readonly Word[], rng: Rng, listen = 
   return ex && ex.type === 'build' && listen ? { ...ex, listen } : ex
 }
 
+export type SpeakVariant = 'word' | 'sentence' | 'echo'
+
+/** A speaking exercise: the word itself, its example sentence, or the sentence heard and repeated. */
+export function makeSpeak(word: Word, rng: Rng, audio: boolean, variant?: SpeakVariant): Exercise {
+  const v = variant ?? (['word', 'sentence', 'echo'] as const)[Math.floor(rng() * (audio ? 3 : 2))]
+  if (v === 'word') return { type: 'speak', word, text: displaySpanish(word), he: word.he }
+  return { type: 'speak', word, text: word.example.es, he: word.example.he, ...(v === 'echo' && audio ? { echo: true } : {}) }
+}
+
 /** Sentence building from any sentence; decoy tiles come from example sentences of the same topic. */
 export function makeSentenceBuild(sentence: Sentence, pool: readonly Word[], rng: Rng, word?: Word): Exercise | null {
   const answer = tokenize(sentence.es)
@@ -160,8 +172,9 @@ export function expectedAnswer(ex: Exercise): string {
     case 'typing':
     case 'dictation':
     case 'listen':
-    case 'speak':
       return displaySpanish(ex.word)
+    case 'speak':
+      return ex.text
     case 'choice':
       return ex.direction === 'es-he' ? ex.word.he : displaySpanish(ex.word)
     case 'match':
@@ -253,7 +266,7 @@ function practiceFor(word: Word, pool: readonly Word[], type: string, rng: Rng, 
     case 'fill':
       return makeFill(word, pool, rng)
     case 'speak':
-      return opts.speaking ? { type: 'speak', word } : null
+      return opts.speaking ? makeSpeak(word, rng, audio) : null
     default:
       return null
   }

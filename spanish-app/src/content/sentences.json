@@ -303,5 +303,85 @@
     "topic": "problems",
     "es": "No anda la heladera, ¿me ayudás?",
     "he": "המקרר לא עובד, תעזור לי?"
+  },
+  {
+    "topic": "verbs-daily",
+    "es": "¿Me ayudás a buscar las llaves?",
+    "he": "תעזור לי לחפש את המפתחות?"
+  },
+  {
+    "topic": "verbs-daily",
+    "es": "Vuelvo tarde, no me esperes.",
+    "he": "אני חוזר מאוחר, אל תחכה לי."
+  },
+  {
+    "topic": "verbs-daily",
+    "es": "Contame qué hiciste el finde.",
+    "he": "ספר לי מה עשית בסופ\"ש."
+  },
+  {
+    "topic": "verbs-daily",
+    "es": "Tenés que probar este helado.",
+    "he": "אתה חייב לטעום את הגלידה הזאת."
+  },
+  {
+    "topic": "shopping",
+    "es": "¿Cuánto sale esta remera?",
+    "he": "כמה עולה החולצה הזאת?"
+  },
+  {
+    "topic": "shopping",
+    "es": "¿Puedo pagar con tarjeta?",
+    "he": "אני יכול לשלם בכרטיס?"
+  },
+  {
+    "topic": "shopping",
+    "es": "Está muy caro, ¿no tenés algo más barato?",
+    "he": "זה יקר מאוד, אין לך משהו יותר זול?"
+  },
+  {
+    "topic": "shopping",
+    "es": "No tengo cambio, solo tengo billetes grandes.",
+    "he": "אין לי כסף קטן, יש לי רק שטרות גדולים."
+  },
+  {
+    "topic": "city",
+    "es": "El súper queda a tres cuadras de acá.",
+    "he": "הסופר נמצא שלושה בלוקים מכאן."
+  },
+  {
+    "topic": "city",
+    "es": "Doblá a la izquierda en el semáforo.",
+    "he": "תפנה שמאלה ברמזור."
+  },
+  {
+    "topic": "city",
+    "es": "Mi barrio tiene una feria muy linda.",
+    "he": "בשכונה שלי יש שוק מאוד יפה."
+  },
+  {
+    "topic": "city",
+    "es": "A esta hora hay mucho tránsito.",
+    "he": "בשעה הזאת יש הרבה תנועה."
+  },
+  {
+    "topic": "people",
+    "es": "Mi jefe es re buena onda.",
+    "he": "הבוס שלי ממש נחמד."
+  },
+  {
+    "topic": "people",
+    "es": "Estoy cansado, hoy me quedo en casa.",
+    "he": "אני עייף, היום אני נשאר בבית."
+  },
+  {
+    "topic": "people",
+    "es": "Tu hermana es muy simpática.",
+    "he": "אחותך מאוד חביבה."
+  },
+  {
+    "topic": "people",
+    "es": "No seas pesado, ya te dije que no.",
+    "he": "אל תהיה נודניק, כבר אמרתי לך שלא."
   }
 ]

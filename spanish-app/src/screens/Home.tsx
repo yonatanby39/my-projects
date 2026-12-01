@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Es } from '../components/Es'
 import { displaySpanish, topics, words, wordsById } from '../lib/content'
 import { Path } from '../components/Path'
+import { type Story, type StoryRecord, recommendedStory, stories } from '../lib/story'
 import { Strengths } from '../components/Strengths'
 import { buildPath } from '../lib/path'
 import { weakWordIds } from '../lib/adaptive'
@@ -9,7 +10,7 @@ import { type Conversation, conversations, recommendedConversation } from '../li
 import { dueWordIds, stats, xpToday } from '../lib/progress'
 import type { AppState } from '../lib/storage'
 
-const WHATS_NEW_KEY = 'spanish-app:seen-v5'
+const WHATS_NEW_KEY = 'spanish-app:seen-v6'
 
 interface Props {
   state: AppState
@@ -18,6 +19,7 @@ interface Props {
   onStartReview: () => void
   onStartConjugation: () => void
   onStartPractice: () => void
+  onStartStory: (s: Story) => void
   onStartChat: (c: Conversation) => void
   onOpenSettings: () => void
 }
@@ -31,7 +33,7 @@ function Stat({ value, label }: { value: number; label: string }) {
   )
 }
 
-export function Home({ state, today, onStartLesson, onStartReview, onStartConjugation, onStartPractice, onStartChat, onOpenSettings }: Props) {
+export function Home({ state, today, onStartLesson, onStartReview, onStartConjugation, onStartPractice, onStartChat, onStartStory, onOpenSettings }: Props) {
   const s = stats(state, today)
   const due = dueWordIds(state, today).flatMap((id) => wordsById.get(id) ?? [])
   const [showDue, setShowDue] = useState(false)
@@ -63,8 +65,8 @@ export function Home({ state, today, onStartLesson, onStartReview, onStartConjug
       {showWhatsNew && (
         <section className="flex items-start justify-between gap-3 rounded-2xl border-2 border-violet-200 bg-violet-50 p-4">
           <div>
-            <p className="font-bold text-violet-800">✨ חדש: תרגילי דיבור וגיבוי בענן</p>
-            <p className="mt-1 text-sm text-violet-700">אומרים מילים בקול, והאפליקציה בודקת. לגיבוי ההתקדמות: הגדרות ← גיבוי בענן.</p>
+            <p className="font-bold text-violet-800">✨ חדש: סיפורים קצרים, שיעורים מעורבים ודיבור מגוון</p>
+            <p className="mt-1 text-sm text-violet-700">כל שיעור משלב מילים, ביטויים ומשפטים, ויש 4 יחידות חדשות. גיבוי בענן: הגדרות.</p>
           </div>
           <button type="button" onClick={dismissWhatsNew} aria-label="סגירה" className="h-10 w-10 shrink-0 text-violet-500">
             ✕
@@ -142,6 +144,8 @@ export function Home({ state, today, onStartLesson, onStartReview, onStartConjug
 
       <Conversations done={state.conversations} onStart={onStartChat} />
 
+      <Stories done={state.stories} onStart={onStartStory} />
+
       <Strengths cards={state.cards} skillStats={state.skillStats} />
 
       <button
@@ -196,6 +200,49 @@ function Conversations({
               <span className="text-2xl">{c.character.emoji}</span>
               <span className="text-xs leading-tight">{c.title}</span>
               <span className="text-xs">{d ? (d.bestMistakes === 0 ? '⭐' : '✓') : ' '}</span>
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+function Stories({ done, onStart }: { done: Record<string, StoryRecord>; onStart: (s: Story) => void }) {
+  const next = recommendedStory(done)
+  return (
+    <section className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm">
+      <div className="flex items-baseline justify-between">
+        <h2 className="text-lg font-bold">📖 סיפורים קצרים</h2>
+        <span className="text-sm text-slate-500">
+          {Object.keys(done).length}/{stories.length}
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={() => onStart(next)}
+        className="flex min-h-16 items-center gap-3 rounded-2xl border-b-4 border-teal-700 bg-teal-600 px-4 text-start text-white active:translate-y-0.5 active:border-b-2"
+      >
+        <span className="text-3xl">{next.emoji}</span>
+        <span className="flex-1">
+          <span className="block text-sm opacity-90">{done[next.id] ? 'כדאי לקרוא שוב' : 'הסיפור הבא'}</span>
+          <span className="block text-lg font-semibold">{next.title}</span>
+        </span>
+        <span className="text-xl">←</span>
+      </button>
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        {stories.map((st) => {
+          const d = done[st.id]
+          return (
+            <button
+              key={st.id}
+              type="button"
+              onClick={() => onStart(st)}
+              className="flex min-h-20 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border-2 border-slate-100 p-2 text-center active:scale-95"
+            >
+              <span className="text-2xl">{st.emoji}</span>
+              <span className="text-xs leading-tight">{st.title}</span>
+              <span className="text-xs">{d ? (d.bestCorrect === st.questions.length ? '⭐' : '✓') : ' '}</span>
             </button>
           )
         })}

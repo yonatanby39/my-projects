@@ -54,3 +54,31 @@ export function currentUnit(path: { main: Unit[]; basics: Unit[] }): Unit | null
 export function nextWordsInUnit(topicId: string, words: readonly Word[], cards: Record<string, CardState>, count: number) {
   return words.filter((w) => w.topic === topicId && !cards[w.id]).slice(0, count)
 }
+
+/** New words a lesson takes from a unit of the other kind (vocabulary vs. phrases), for variety. */
+export const LESSON_MIX = 2
+
+/**
+ * Words for the next lesson of a unit: mostly from that unit, plus a few from the next open unit
+ * of the other kind, so a lesson mixes everyday words with phrases.
+ */
+export function lessonWords(
+  topicId: string,
+  topics: readonly Topic[],
+  words: readonly Word[],
+  cards: Record<string, CardState>,
+  count: number,
+  skipBasics: boolean,
+): Word[] {
+  const topic = topics.find((t) => t.id === topicId)
+  const path = buildPath(topics, words, cards, skipBasics)
+  const companion = [...path.main, ...path.basics].find(
+    (u) => u.unlocked && !u.complete && u.topic.id !== topicId && u.topic.kind !== topic?.kind,
+  )
+  const own = nextWordsInUnit(topicId, words, cards, count)
+  if (!companion) return own
+  const extra = nextWordsInUnit(companion.topic.id, words, cards, count)
+  const fromOwn = Math.max(count - LESSON_MIX, count - extra.length)
+  const picked = own.slice(0, fromOwn)
+  return [...picked, ...extra.slice(0, count - picked.length)]
+}

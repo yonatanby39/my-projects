@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { acceptedAnswers, displaySpanish } from '../../lib/content'
+import { acceptedAnswers } from '../../lib/content'
 import { type ListenError, type Listening, gradeSpoken, listenOnce } from '../../lib/recognition'
 import { speak } from '../../lib/speech'
 import { Es } from '../Es'
+import { BigSpeaker } from './Listen'
 import { Prompt } from './Prompt'
 import type { ExerciseProps } from './types'
 
@@ -14,16 +15,21 @@ const ERROR_TEXT: Record<ListenError, string> = {
   failed: 'הזיהוי לא עבד הפעם. נסה שוב או דלג.',
 }
 
-/** Say the word or phrase out loud; graded with speech recognition. */
+/** Say a word, a sentence, or repeat a sentence you heard; graded with speech recognition. */
 export function Speak({ exercise, voiceURI, result, onAnswer }: ExerciseProps<'speak'>) {
-  const text = displaySpanish(exercise.word)
+  const { text, he, echo, word } = exercise
   const [listening, setListening] = useState(false)
   const [tries, setTries] = useState(0)
   const [heard, setHeard] = useState<string | null>(null)
   const [error, setError] = useState<ListenError | null>(null)
   const active = useRef<Listening | null>(null)
+  // In echo mode the sentence stays hidden until the first miss (as a hint) or the answer.
+  const showText = !echo || tries > 0 || !!result
 
   useEffect(() => () => active.current?.stop(), [])
+  useEffect(() => {
+    if (echo) void speak(text, voiceURI)
+  }, [echo, text, voiceURI])
 
   const start = () => {
     if (listening || result) return
@@ -37,7 +43,8 @@ export function Speak({ exercise, voiceURI, result, onAnswer }: ExerciseProps<'s
         setError(err ?? 'failed')
         return
       }
-      const r = gradeSpoken([text, ...acceptedAnswers(exercise.word)], alts)
+      const targets = word && text !== word.example.es ? [text, ...acceptedAnswers(word)] : [text]
+      const r = gradeSpoken(targets, alts)
       setHeard(r.heard)
       const used = tries + 1
       setTries(used)
@@ -48,20 +55,28 @@ export function Speak({ exercise, voiceURI, result, onAnswer }: ExerciseProps<'s
 
   // Skipping does not count against the learner.
   const skip = () => onAnswer({ correct: true, status: 'exact', expected: text })
+  const sentence = text.includes(' ')
 
   return (
-    <Prompt title="אמור בקול">
-      <div className="flex flex-col items-center gap-2 rounded-3xl bg-white p-5 text-center shadow-sm">
-        <Es className="text-3xl font-bold">{text}</Es>
-        <p className="text-lg text-slate-500">{exercise.word.he}</p>
-        <button
-          type="button"
-          onClick={() => void speak(text, voiceURI)}
-          className="mt-1 rounded-full bg-sky-100 px-4 py-2 text-sky-700 active:scale-95"
-        >
-          🔊 איך אומרים?
-        </button>
-      </div>
+    <Prompt title={echo ? 'שמע וחזור בקול' : sentence ? 'אמור את המשפט בקול' : 'אמור בקול'}>
+      {echo && !showText ? (
+        <div className="flex flex-col items-center gap-1 rounded-3xl bg-white p-4 shadow-sm">
+          <BigSpeaker text={text} voiceURI={voiceURI} />
+          <p className="text-sm text-slate-500">הקשב ונסה לחזור בדיוק</p>
+        </div>
+      ) : (
+        <div className="flex flex-col items-center gap-2 rounded-3xl bg-white p-5 text-center shadow-sm">
+          <Es className={`${sentence ? 'text-2xl' : 'text-3xl'} speak-target font-bold`}>{text}</Es>
+          <p className="text-lg text-slate-500">{he}</p>
+          <button
+            type="button"
+            onClick={() => void speak(text, voiceURI)}
+            className="mt-1 rounded-full bg-sky-100 px-4 py-2 text-sky-700 active:scale-95"
+          >
+            🔊 איך אומרים?
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-col items-center gap-3 py-2">
         <button

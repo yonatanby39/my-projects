@@ -14,6 +14,7 @@ import {
   makeChoice,
   makeFill,
   makeListen,
+  makeSpeak,
   makeSentenceBuild,
   tokenize,
 } from './exercises'
@@ -208,5 +209,17 @@ describe('speaking exercises', () => {
       Array.from({ length: 20 }, (_, i) => buildLesson(pool.slice(0, 6), words, { audio: true, speaking, rng: seededRng(i) })).flat()
     expect(lesson(false).some((e) => e.type === 'speak')).toBe(false)
     expect(lesson(true).some((e) => e.type === 'speak')).toBe(true)
+  })
+})
+
+describe('makeSpeak', () => {
+  const w = words[0]
+  it('word, sentence and echo variants', () => {
+    expect(makeSpeak(w, Math.random, true, 'word')).toMatchObject({ text: displaySpanish(w), he: w.he })
+    expect(makeSpeak(w, Math.random, true, 'sentence')).toMatchObject({ text: w.example.es, he: w.example.he })
+    expect(makeSpeak(w, Math.random, true, 'echo')).toMatchObject({ text: w.example.es, echo: true })
+  })
+  it('never makes echo without audio', () => {
+    for (let i = 0; i < 20; i++) expect(makeSpeak(w, seededRng(i), false)).not.toHaveProperty('echo')
   })
 })

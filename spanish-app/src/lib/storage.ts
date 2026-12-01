@@ -4,6 +4,7 @@
  */
 import type { SkillStats } from './adaptive'
 import type { CardState } from './srs'
+import type { StoryRecord } from './story'
 
 export const STORAGE_KEY = 'spanish-app:state'
 export const SCHEMA_VERSION = 1
@@ -50,6 +51,8 @@ export interface AppState {
   skillStats: SkillStats
   /** Finished conversations: times completed and fewest mistakes. */
   conversations: Record<string, { completed: number; bestMistakes: number }>
+  /** Read stories: times completed and best number of correct answers. */
+  stories: Record<string, StoryRecord>
 }
 
 export function defaultState(): AppState {
@@ -61,6 +64,7 @@ export function defaultState(): AppState {
     settings: { newWordsPerDay: 10, voiceURI: null, soundOn: true, dailyGoalXp: 50, typingOn: false, skipBasics: true, speakingOn: true },
     skillStats: {},
     conversations: {},
+    stories: {},
   }
 }
 
@@ -80,6 +84,7 @@ export function migrate(raw: unknown): AppState {
     settings: { ...base.settings, ...data.settings },
     skillStats: data.skillStats ?? base.skillStats,
     conversations: data.conversations ?? base.conversations,
+    stories: data.stories ?? base.stories,
   }
 }
 

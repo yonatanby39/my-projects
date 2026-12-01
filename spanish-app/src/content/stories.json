@@ -1,0 +1,426 @@
+[
+  {
+    "id": "medialunas",
+    "title": "בוקר במאפייה",
+    "emoji": "🥐",
+    "lines": [
+      {
+        "es": "Todos los sábados, Sofi va a la panadería de la esquina.",
+        "he": "כל שבת, סופי הולכת למאפייה שבפינה."
+      },
+      {
+        "es": "Pide media docena de medialunas y un café con leche.",
+        "he": "היא מזמינה חצי תריסר קרואסונים וקפה עם חלב."
+      },
+      {
+        "es": "El panadero se llama Tito y es re buena onda.",
+        "he": "האופה נקרא טיטו והוא ממש נחמד."
+      },
+      {
+        "es": "Hoy no tiene cambio, así que Sofi paga con tarjeta.",
+        "he": "היום אין לה כסף קטן, אז סופי משלמת בכרטיס."
+      },
+      {
+        "es": "Después, desayuna en la plaza con su perro.",
+        "he": "אחר כך היא אוכלת ארוחת בוקר בגינה עם הכלב שלה."
+      }
+    ],
+    "questions": [
+      {
+        "q": "מתי סופי הולכת למאפייה?",
+        "options": [
+          "כל שבת",
+          "כל יום",
+          "רק בחגים"
+        ]
+      },
+      {
+        "q": "איך היא משלמת היום?",
+        "options": [
+          "בכרטיס",
+          "במזומן",
+          "היא לא משלמת"
+        ]
+      },
+      {
+        "q": "איפה היא אוכלת ארוחת בוקר?",
+        "options": [
+          "בגינה עם הכלב",
+          "במאפייה",
+          "בבית עם טיטו"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "subte",
+    "title": "יום ראשון בעבודה",
+    "emoji": "🚇",
+    "lines": [
+      {
+        "es": "Martín empieza un laburo nuevo en el centro.",
+        "he": "מרטין מתחיל עבודה חדשה במרכז העיר."
+      },
+      {
+        "es": "Se levanta temprano y toma el subte en Palermo.",
+        "he": "הוא קם מוקדם ולוקח את הרכבת התחתית בפלרמו."
+      },
+      {
+        "es": "El subte está lleno y llega diez minutos tarde.",
+        "he": "הרכבת מלאה והוא מגיע באיחור של עשר דקות."
+      },
+      {
+        "es": "Su jefa le dice: «Tranqui, el primer día pasa siempre».",
+        "he": "הבוסית שלו אומרת לו: \"רגוע, ביום הראשון זה תמיד קורה\"."
+      },
+      {
+        "es": "A la tarde, sus compañeros lo invitan a tomar una cerveza.",
+        "he": "אחר הצהריים, החברים לעבודה מזמינים אותו לבירה."
+      }
+    ],
+    "questions": [
+      {
+        "q": "איך מרטין נוסע לעבודה?",
+        "options": [
+          "ברכבת התחתית",
+          "באוטובוס",
+          "ברגל"
+        ]
+      },
+      {
+        "q": "מה קרה בבוקר?",
+        "options": [
+          "הוא איחר בעשר דקות",
+          "הוא שכח את הטלפון",
+          "הרכבת לא הגיעה"
+        ]
+      },
+      {
+        "q": "איך הבוסית הגיבה?",
+        "options": [
+          "היא הרגיעה אותו",
+          "היא כעסה מאוד",
+          "היא שלחה אותו הביתה"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feria",
+    "title": "שוק של יום ראשון",
+    "emoji": "🍅",
+    "lines": [
+      {
+        "es": "Los domingos, Lucía va a la feria del barrio con su abuela.",
+        "he": "בימי ראשון, לוסיה הולכת לשוק השכונתי עם סבתא שלה."
+      },
+      {
+        "es": "Compran tomates, papas y un kilo de frutillas.",
+        "he": "הן קונות עגבניות, תפוחי אדמה וקילו תותים."
+      },
+      {
+        "es": "El verdulero dice que las frutillas están en oferta.",
+        "he": "הירקן אומר שהתותים במבצע."
+      },
+      {
+        "es": "La abuela pregunta: «¿Cuánto sale todo?» y paga en efectivo.",
+        "he": "סבתא שואלת: \"כמה עולה הכול?\" ומשלמת במזומן."
+      },
+      {
+        "es": "A la vuelta, se toman un helado en la heladería de enfrente.",
+        "he": "בדרך חזרה הן אוכלות גלידה בגלידרייה ממול."
+      }
+    ],
+    "questions": [
+      {
+        "q": "עם מי לוסיה הולכת לשוק?",
+        "options": [
+          "עם סבתא שלה",
+          "עם אחיה",
+          "לבד"
+        ]
+      },
+      {
+        "q": "מה במבצע?",
+        "options": [
+          "התותים",
+          "העגבניות",
+          "הגלידה"
+        ]
+      },
+      {
+        "q": "מה הן עושות בדרך חזרה?",
+        "options": [
+          "אוכלות גלידה",
+          "הולכות לגינה",
+          "נוסעות באוטובוס"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "depto",
+    "title": "מחפשים דירה",
+    "emoji": "🏠",
+    "lines": [
+      {
+        "es": "Nico y Caro buscan un depto para alquilar.",
+        "he": "ניקו וקארו מחפשים דירה לשכור."
+      },
+      {
+        "es": "Ven uno en Villa Crespo: es lindo, pero muy chico.",
+        "he": "הם רואים אחת בווייה קרספו: היא יפה, אבל קטנה מאוד."
+      },
+      {
+        "es": "El segundo tiene balcón y mucha luz, pero es caro.",
+        "he": "לשנייה יש מרפסת והרבה אור, אבל היא יקרה."
+      },
+      {
+        "es": "Al final eligen el del balcón, porque queda cerca del laburo de Caro.",
+        "he": "בסוף הם בוחרים את זו עם המרפסת, כי היא קרובה לעבודה של קארו."
+      },
+      {
+        "es": "El portero les dice que los vecinos son muy tranquilos.",
+        "he": "השוער אומר להם שהשכנים מאוד שקטים."
+      }
+    ],
+    "questions": [
+      {
+        "q": "מה הבעיה עם הדירה הראשונה?",
+        "options": [
+          "היא קטנה מאוד",
+          "היא יקרה",
+          "אין בה אור"
+        ]
+      },
+      {
+        "q": "למה הם בוחרים את הדירה השנייה?",
+        "options": [
+          "היא קרובה לעבודה של קארו",
+          "היא הכי זולה",
+          "השוער נחמד"
+        ]
+      },
+      {
+        "q": "מה השוער מספר על השכנים?",
+        "options": [
+          "שהם שקטים מאוד",
+          "שהם רועשים",
+          "שהם לא בבית"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asado",
+    "title": "אסאדו אצל החברים",
+    "emoji": "🔥",
+    "lines": [
+      {
+        "es": "El sábado hay asado en la casa de Juli.",
+        "he": "בשבת יש אסאדו בבית של ז'ולי."
+      },
+      {
+        "es": "Cada uno lleva algo: Fede lleva el vino y Mica lleva una ensalada.",
+        "he": "כל אחד מביא משהו: פדה מביא את היין ומיקה מביאה סלט."
+      },
+      {
+        "es": "El papá de Juli es el asador y prepara chorizos y vacío.",
+        "he": "אבא של ז'ולי אחראי על הגריל ומכין נקניקיות ובשר."
+      },
+      {
+        "es": "Mientras esperan, toman mate y charlan de fútbol.",
+        "he": "בזמן שהם מחכים, הם שותים מאטה ומדברים על כדורגל."
+      },
+      {
+        "es": "Al final todos aplauden al asador, como es costumbre.",
+        "he": "בסוף כולם מוחאים כפיים לאחראי על הגריל, כמו שנהוג."
+      }
+    ],
+    "questions": [
+      {
+        "q": "מה מביאה מיקה?",
+        "options": [
+          "סלט",
+          "יין",
+          "מאטה"
+        ]
+      },
+      {
+        "q": "מי מכין את הבשר?",
+        "options": [
+          "אבא של ז'ולי",
+          "פדה",
+          "ז'ולי"
+        ]
+      },
+      {
+        "q": "מה עושים בסוף?",
+        "options": [
+          "מוחאים כפיים לאחראי על הגריל",
+          "שרים שיר",
+          "הולכים לישון"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "celular",
+    "title": "הטלפון שנעלם",
+    "emoji": "📱",
+    "lines": [
+      {
+        "es": "Tomás sale del bar y no encuentra su celular.",
+        "he": "תומאס יוצא מהבר ולא מוצא את הטלפון שלו."
+      },
+      {
+        "es": "Lo busca en la mochila, en la campera y en los bolsillos.",
+        "he": "הוא מחפש אותו בתיק, בג'קט ובכיסים."
+      },
+      {
+        "es": "Vuelve al bar y le pregunta al mozo si lo vio.",
+        "he": "הוא חוזר לבר ושואל את המלצר אם ראה אותו."
+      },
+      {
+        "es": "El mozo se ríe: «Lo dejaste en la mesa, boludo».",
+        "he": "המלצר צוחק: \"השארת אותו על השולחן, טמבל\"."
+      },
+      {
+        "es": "Tomás le deja una buena propina y se va contento.",
+        "he": "תומאס משאיר לו טיפ טוב והולך משם מרוצה."
+      }
+    ],
+    "questions": [
+      {
+        "q": "מה תומאס לא מוצא?",
+        "options": [
+          "את הטלפון",
+          "את המפתחות",
+          "את הארנק"
+        ]
+      },
+      {
+        "q": "איפה היה הטלפון?",
+        "options": [
+          "על השולחן בבר",
+          "בתיק",
+          "בג'קט"
+        ]
+      },
+      {
+        "q": "מה תומאס עושה בסוף?",
+        "options": [
+          "משאיר טיפ טוב",
+          "מזמין עוד בירה",
+          "כועס על המלצר"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "colectivo",
+    "title": "באוטובוס הלא נכון",
+    "emoji": "🚌",
+    "lines": [
+      {
+        "es": "Ana quiere ir a San Telmo y toma el colectivo 29.",
+        "he": "אנה רוצה להגיע לסן טלמו ולוקחת את קו 29."
+      },
+      {
+        "es": "Después de veinte minutos, no reconoce nada.",
+        "he": "אחרי עשרים דקות, היא לא מזהה כלום."
+      },
+      {
+        "es": "Le pregunta a una señora: «Perdón, ¿este va a San Telmo?».",
+        "he": "היא שואלת גברת: \"סליחה, זה נוסע לסן טלמו?\"."
+      },
+      {
+        "es": "La señora le explica que va para el otro lado.",
+        "he": "הגברת מסבירה לה שהוא נוסע לכיוון השני."
+      },
+      {
+        "es": "Ana se baja en la próxima parada y cruza la avenida.",
+        "he": "אנה יורדת בתחנה הבאה וחוצה את השדרה."
+      }
+    ],
+    "questions": [
+      {
+        "q": "לאן אנה רוצה להגיע?",
+        "options": [
+          "לסן טלמו",
+          "לפלרמו",
+          "למרכז"
+        ]
+      },
+      {
+        "q": "מה הבעיה?",
+        "options": [
+          "האוטובוס נוסע לכיוון השני",
+          "האוטובוס מלא",
+          "אין לה כרטיס"
+        ]
+      },
+      {
+        "q": "מה אנה עושה?",
+        "options": [
+          "יורדת בתחנה הבאה",
+          "נשארת באוטובוס",
+          "לוקחת מונית"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "finde",
+    "title": "תוכניות לסוף השבוע",
+    "emoji": "📅",
+    "lines": [
+      {
+        "es": "—¿Qué hacés el finde? —le pregunta Leo a Vale.",
+        "he": "\"מה את עושה בסופ\"ש?\" שואל ליאו את ואלה."
+      },
+      {
+        "es": "—Ni idea. Estoy re cansada de esta semana.",
+        "he": "\"אין לי מושג. אני ממש עייפה מהשבוע הזה.\""
+      },
+      {
+        "es": "—Hay un recital gratis en el parque el sábado a la noche.",
+        "he": "\"יש הופעה בחינם בפארק בשבת בערב.\""
+      },
+      {
+        "es": "—¡Qué copado! Dale, pero el domingo me quedo en casa.",
+        "he": "\"איזה מגניב! יאללה, אבל ביום ראשון אני נשארת בבית.\""
+      },
+      {
+        "es": "Quedan en encontrarse a las nueve en la puerta del parque.",
+        "he": "הם קובעים להיפגש בתשע בכניסה לפארק."
+      }
+    ],
+    "questions": [
+      {
+        "q": "איך ואלה מרגישה?",
+        "options": [
+          "עייפה מאוד",
+          "שמחה מאוד",
+          "חולה"
+        ]
+      },
+      {
+        "q": "מה יש בשבת בערב?",
+        "options": [
+          "הופעה בחינם בפארק",
+          "אסאדו",
+          "משחק כדורגל"
+        ]
+      },
+      {
+        "q": "מתי הם נפגשים?",
+        "options": [
+          "בתשע בכניסה לפארק",
+          "ביום ראשון בבוקר",
+          "בשמונה בבית של ליאו"
+        ]
+      }
+    ]
+  }
+]

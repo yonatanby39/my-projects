@@ -1,0 +1,178 @@
+[
+  {
+    "es": "plata",
+    "he": "כסף (סלנג)",
+    "gender": "f",
+    "example": {
+      "es": "No tengo plata encima.",
+      "he": "אין עליי כסף."
+    }
+  },
+  {
+    "es": "efectivo",
+    "he": "מזומן",
+    "gender": "m",
+    "example": {
+      "es": "¿Aceptan efectivo?",
+      "he": "אתם מקבלים מזומן?"
+    }
+  },
+  {
+    "es": "tarjeta",
+    "he": "כרטיס אשראי",
+    "gender": "f",
+    "example": {
+      "es": "Pago con tarjeta.",
+      "he": "אני משלם בכרטיס."
+    }
+  },
+  {
+    "es": "vuelto",
+    "he": "עודף",
+    "gender": "m",
+    "example": {
+      "es": "Quedate con el vuelto.",
+      "he": "תשאיר לך את העודף."
+    }
+  },
+  {
+    "es": "precio",
+    "he": "מחיר",
+    "gender": "m",
+    "example": {
+      "es": "El precio subió otra vez.",
+      "he": "המחיר עלה שוב."
+    }
+  },
+  {
+    "es": "caro",
+    "he": "יקר",
+    "example": {
+      "es": "Este restaurante es muy caro.",
+      "he": "המסעדה הזאת יקרה מאוד."
+    }
+  },
+  {
+    "es": "barato",
+    "he": "זול",
+    "example": {
+      "es": "En la feria todo es más barato.",
+      "he": "בשוק הכול יותר זול."
+    }
+  },
+  {
+    "es": "descuento",
+    "he": "הנחה",
+    "gender": "m",
+    "example": {
+      "es": "¿Hay descuento pagando en efectivo?",
+      "he": "יש הנחה אם משלמים במזומן?"
+    }
+  },
+  {
+    "es": "oferta",
+    "he": "מבצע",
+    "gender": "f",
+    "example": {
+      "es": "Las zapatillas están en oferta.",
+      "he": "נעלי הספורט במבצע."
+    }
+  },
+  {
+    "es": "talle",
+    "he": "מידה (בגדים)",
+    "gender": "m",
+    "example": {
+      "es": "¿Tenés un talle más grande?",
+      "he": "יש לך מידה יותר גדולה?"
+    }
+  },
+  {
+    "es": "probador",
+    "he": "תא מדידה",
+    "gender": "m",
+    "example": {
+      "es": "¿Dónde está el probador?",
+      "he": "איפה תא המדידה?"
+    }
+  },
+  {
+    "es": "bolsa",
+    "he": "שקית",
+    "gender": "f",
+    "example": {
+      "es": "¿Querés una bolsa?",
+      "he": "אתה רוצה שקית?"
+    }
+  },
+  {
+    "es": "ticket",
+    "he": "קבלה",
+    "gender": "m",
+    "example": {
+      "es": "¿Me das el ticket, por favor?",
+      "he": "תן לי את הקבלה, בבקשה."
+    }
+  },
+  {
+    "es": "cuotas",
+    "he": "תשלומים",
+    "gender": "f",
+    "plural": true,
+    "example": {
+      "es": "Lo pago en tres cuotas.",
+      "he": "אני משלם על זה בשלושה תשלומים."
+    }
+  },
+  {
+    "es": "kiosco",
+    "he": "קיוסק",
+    "gender": "m",
+    "example": {
+      "es": "Voy al kiosco a comprar agua.",
+      "he": "אני הולך לקיוסק לקנות מים."
+    }
+  },
+  {
+    "es": "almacén",
+    "he": "מכולת",
+    "gender": "m",
+    "example": {
+      "es": "El almacén de la esquina abre temprano.",
+      "he": "המכולת בפינה נפתחת מוקדם."
+    }
+  },
+  {
+    "es": "cajero",
+    "he": "כספומט",
+    "gender": "m",
+    "example": {
+      "es": "¿Hay un cajero por acá?",
+      "he": "יש כספומט פה?"
+    }
+  },
+  {
+    "es": "cobrar",
+    "he": "לגבות, לקבל תשלום",
+    "example": {
+      "es": "¿Cuánto me cobrás por esto?",
+      "he": "כמה אתה גובה ממני על זה?"
+    }
+  },
+  {
+    "es": "gastar",
+    "he": "להוציא (כסף)",
+    "example": {
+      "es": "Gasté mucho este mes.",
+      "he": "הוצאתי הרבה החודש."
+    }
+  },
+  {
+    "es": "ahorrar",
+    "he": "לחסוך",
+    "example": {
+      "es": "Estoy ahorrando para el viaje.",
+      "he": "אני חוסך לטיול."
+    }
+  }
+]

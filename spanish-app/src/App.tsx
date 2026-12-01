@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { type ConjugationQuestion, buildDrill } from './lib/conjugation'
-import { type Word, persons, sentences, verbs, words, wordsById } from './lib/content'
+import { type Word, persons, sentences, topics, verbs, words, wordsById } from './lib/content'
 import { practiceWordIds, recordSkill, wordStrength, weakWordIds } from './lib/adaptive'
 import { buildLesson, buildReview } from './lib/exercises'
 import { addXp, dueWordIds, learnWords, recordPractice, reviewWord, xpToday } from './lib/progress'
 import { isDue } from './lib/srs'
 import { type Session as SessionState, XP_LESSON_BONUS, XP_REVIEW_BONUS } from './lib/session'
-import { nextWordsInUnit } from './lib/path'
+import { lessonWords } from './lib/path'
 import { speechSupported } from './lib/speech'
 import { recognitionSupported } from './lib/recognition'
 import { type Conversation, XP_CONVERSATION_BONUS, XP_PER_TURN } from './lib/conversation'
@@ -17,13 +17,15 @@ import { Home } from './screens/Home'
 import { LessonDone } from './screens/LessonDone'
 import { Session } from './screens/Session'
 import { Settings } from './screens/Settings'
+import { StoryScreen } from './screens/StoryScreen'
+import { type Story, recordStory, storyXp } from './lib/story'
 import { today, useAppState } from './useAppState'
 import { useCloudSync } from './useCloudSync'
 
 const LESSON_SIZE = 6
 const DRILL_SIZE = 10
 
-type Mode = 'lesson' | 'review' | 'practice' | 'chat'
+type Mode = 'lesson' | 'review' | 'practice' | 'chat' | 'story'
 
 type Screen =
   | { name: 'home' }
@@ -33,6 +35,7 @@ type Screen =
   | { name: 'conjugationDone'; correct: number; total: number }
   | { name: 'settings' }
   | { name: 'chat'; conversation: Conversation; key: number }
+  | { name: 'story'; story: Story; key: number }
 
 export default function App() {
   const [state, update] = useAppState()
@@ -104,7 +107,7 @@ export default function App() {
     case 'done':
       return (
         <LessonDone
-          title={{ lesson: 'סיימת את השיעור!', review: 'סיימת את החזרה!', practice: 'סיימת את התרגול האישי!', chat: 'סיימת את השיחה!' }[screen.mode]}
+          title={{ lesson: 'סיימת את השיעור!', review: 'סיימת את החזרה!', practice: 'סיימת את התרגול האישי!', chat: 'סיימת את השיחה!', story: 'סיימת את הסיפור!' }[screen.mode]}
           xp={screen.xp}
           accuracy={screen.accuracy}
           missed={screen.missed}
@@ -139,6 +142,30 @@ export default function App() {
               return addXp({ ...st, skillStats, conversations }, day, xp)
             })
             setScreen({ name: 'done', mode: 'chat', xp, accuracy: turns ? firstTry / turns : 1, missed: [] })
+          }}
+        />
+      )
+    case 'story':
+      return (
+        <StoryScreen
+          key={screen.key}
+          story={screen.story}
+          voiceURI={voiceURI}
+          soundOn={soundOn}
+          onExit={goHome}
+          onFinish={(correct) => {
+            const day = today()
+            const { story } = screen
+            const xp = storyXp(story, correct)
+            update((st) => {
+              let skillStats = st.skillStats
+              story.questions.forEach((_, i) => {
+                skillStats = recordSkill(skillStats, 'listening', i < correct)
+              })
+              const stories = { ...st.stories, [story.id]: recordStory(st.stories[story.id], correct) }
+              return addXp(recordPractice({ ...st, skillStats, stories }, day), day, xp)
+            })
+            setScreen({ name: 'done', mode: 'story', xp, accuracy: correct / story.questions.length, missed: [] })
           }}
         />
       )
@@ -185,12 +212,13 @@ export default function App() {
           onStartLesson={(topicId) =>
             start(
               'lesson',
-              nextWordsInUnit(topicId, words, state.cards, LESSON_SIZE).map((w) => w.id),
+              lessonWords(topicId, topics, words, state.cards, LESSON_SIZE, state.settings.skipBasics).map((w) => w.id),
               weakWordIds(state.cards, 3),
             )
           }
           onStartPractice={() => start('practice', practiceWordIds(state.cards, 10, Math.random))}
           onStartChat={(conversation) => setScreen({ name: 'chat', conversation, key: Date.now() })}
+          onStartStory={(story) => setScreen({ name: 'story', story, key: Date.now() })}
           onStartReview={() => start('review', dueWordIds(state, today()))}
           onStartConjugation={startDrill}
           onOpenSettings={() => setScreen({ name: 'settings' })}

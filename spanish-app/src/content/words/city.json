@@ -1,0 +1,176 @@
+[
+  {
+    "es": "barrio",
+    "he": "שכונה",
+    "gender": "m",
+    "example": {
+      "es": "Mi barrio es muy tranquilo.",
+      "he": "השכונה שלי מאוד שקטה."
+    }
+  },
+  {
+    "es": "cuadra",
+    "he": "בלוק, רחוב (בין צמתים)",
+    "gender": "f",
+    "example": {
+      "es": "Queda a dos cuadras.",
+      "he": "זה נמצא שני בלוקים מכאן."
+    }
+  },
+  {
+    "es": "esquina",
+    "he": "פינה",
+    "gender": "f",
+    "example": {
+      "es": "Nos vemos en la esquina.",
+      "he": "ניפגש בפינה."
+    }
+  },
+  {
+    "es": "vereda",
+    "he": "מדרכה",
+    "gender": "f",
+    "example": {
+      "es": "Caminá por la vereda de enfrente.",
+      "he": "תלך במדרכה ממול."
+    }
+  },
+  {
+    "es": "semáforo",
+    "he": "רמזור",
+    "gender": "m",
+    "example": {
+      "es": "Doblá en el semáforo.",
+      "he": "תפנה ברמזור."
+    }
+  },
+  {
+    "es": "plaza",
+    "he": "כיכר, גינה ציבורית",
+    "gender": "f",
+    "example": {
+      "es": "Los chicos juegan en la plaza.",
+      "he": "הילדים משחקים בגינה."
+    }
+  },
+  {
+    "es": "vecino",
+    "he": "שכן",
+    "gender": "m",
+    "example": {
+      "es": "Mi vecino tiene un perro enorme.",
+      "he": "לשכן שלי יש כלב ענק."
+    }
+  },
+  {
+    "es": "edificio",
+    "he": "בניין",
+    "gender": "m",
+    "example": {
+      "es": "Vivo en un edificio viejo.",
+      "he": "אני גר בבניין ישן."
+    }
+  },
+  {
+    "es": "portero",
+    "he": "שוער (בניין)",
+    "gender": "m",
+    "example": {
+      "es": "El portero me dio el paquete.",
+      "he": "השוער נתן לי את החבילה."
+    }
+  },
+  {
+    "es": "feria",
+    "he": "שוק (פתוח)",
+    "gender": "f",
+    "example": {
+      "es": "Los domingos voy a la feria.",
+      "he": "בימי ראשון אני הולך לשוק."
+    }
+  },
+  {
+    "es": "ruido",
+    "he": "רעש",
+    "gender": "m",
+    "example": {
+      "es": "Hay mucho ruido en el centro.",
+      "he": "יש הרבה רעש במרכז."
+    }
+  },
+  {
+    "es": "tránsito",
+    "he": "תנועה, פקקים",
+    "gender": "m",
+    "example": {
+      "es": "A esta hora hay mucho tránsito.",
+      "he": "בשעה הזאת יש הרבה תנועה."
+    }
+  },
+  {
+    "es": "cerca",
+    "he": "קרוב",
+    "example": {
+      "es": "La panadería queda cerca.",
+      "he": "המאפייה קרובה."
+    }
+  },
+  {
+    "es": "lejos",
+    "he": "רחוק",
+    "example": {
+      "es": "Mi laburo queda lejos.",
+      "he": "העבודה שלי רחוקה."
+    }
+  },
+  {
+    "es": "enfrente",
+    "he": "ממול",
+    "example": {
+      "es": "El banco está enfrente de la plaza.",
+      "he": "הבנק נמצא מול הכיכר."
+    }
+  },
+  {
+    "es": "al lado",
+    "he": "ליד",
+    "example": {
+      "es": "Vivo al lado del súper.",
+      "he": "אני גר ליד הסופר."
+    }
+  },
+  {
+    "es": "doblar",
+    "he": "לפנות",
+    "example": {
+      "es": "Doblá a la derecha en la esquina.",
+      "he": "תפנה ימינה בפינה."
+    }
+  },
+  {
+    "es": "cruzar",
+    "he": "לחצות",
+    "example": {
+      "es": "Cruzá la avenida con cuidado.",
+      "he": "תחצה את השדרה בזהירות."
+    }
+  },
+  {
+    "es": "subte",
+    "he": "רכבת תחתית (בואנוס איירס)",
+    "gender": "m",
+    "example": {
+      "es": "Tomo el subte en Plaza Italia.",
+      "he": "אני לוקח את הרכבת התחתית בפלאסה איטליה."
+    }
+  },
+  {
+    "es": "parada",
+    "he": "תחנה",
+    "gender": "f",
+    "example": {
+      "es": "La parada del colectivo está acá.",
+      "he": "תחנת האוטובוס פה."
+    }
+  }
+]

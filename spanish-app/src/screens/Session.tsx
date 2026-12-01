@@ -143,13 +143,15 @@ function FeedbackSheet({
   onContinue: () => void
 }) {
   const spanishAnswer = !(exercise.type === 'choice' && exercise.direction === 'es-he')
-  const showAnswer = exercise.type !== 'match' && (!result.correct || result.status === 'accents' || exercise.type === 'build')
+  const showAnswer = exercise.type !== 'match' && (!result.correct || result.status === 'accents' || exercise.type === 'build' || (exercise.type === 'speak' && !!exercise.echo))
   const translation =
     exercise.type === 'build' || exercise.type === 'fill'
       ? exercise.sentence.he
-      : exercise.type !== 'match'
-        ? exercise.word.he
-        : null
+      : exercise.type === 'speak'
+        ? exercise.he
+        : exercise.type !== 'match'
+          ? exercise.word.he
+          : null
   const sayText = exercise.type === 'build' || exercise.type === 'fill' ? exercise.sentence.es : result.expected
 
   let title: string

@@ -1,0 +1,167 @@
+[
+  {
+    "es": "amable",
+    "he": "נחמד, אדיב",
+    "example": {
+      "es": "La moza fue muy amable.",
+      "he": "המלצרית הייתה מאוד נחמדה."
+    }
+  },
+  {
+    "es": "simpático",
+    "he": "חביב, נחמד",
+    "example": {
+      "es": "Tu hermano es re simpático.",
+      "he": "אחיך ממש חביב."
+    }
+  },
+  {
+    "es": "pesado",
+    "he": "מעיק, נודניק",
+    "example": {
+      "es": "No seas pesado, che.",
+      "he": "אל תהיה נודניק, נו."
+    }
+  },
+  {
+    "es": "vago",
+    "he": "עצלן",
+    "example": {
+      "es": "Los domingos soy un vago.",
+      "he": "בימי ראשון אני עצלן."
+    }
+  },
+  {
+    "es": "gracioso",
+    "he": "מצחיק",
+    "example": {
+      "es": "Mi amigo es muy gracioso.",
+      "he": "החבר שלי מאוד מצחיק."
+    }
+  },
+  {
+    "es": "tímido",
+    "he": "ביישן",
+    "example": {
+      "es": "De chico era muy tímido.",
+      "he": "כשהייתי ילד הייתי מאוד ביישן."
+    }
+  },
+  {
+    "es": "tranquilo",
+    "he": "רגוע",
+    "example": {
+      "es": "Es una persona muy tranquila.",
+      "he": "הוא אדם מאוד רגוע."
+    }
+  },
+  {
+    "es": "ocupado",
+    "he": "עסוק",
+    "example": {
+      "es": "Esta semana estoy muy ocupado.",
+      "he": "השבוע אני מאוד עסוק."
+    }
+  },
+  {
+    "es": "cansado",
+    "he": "עייף",
+    "example": {
+      "es": "Llegué re cansado del laburo.",
+      "he": "הגעתי ממש עייף מהעבודה."
+    }
+  },
+  {
+    "es": "enojado",
+    "he": "כועס",
+    "example": {
+      "es": "¿Estás enojado conmigo?",
+      "he": "אתה כועס עליי?"
+    }
+  },
+  {
+    "es": "contento",
+    "he": "שמח, מרוצה",
+    "example": {
+      "es": "Estoy contento con el depto nuevo.",
+      "he": "אני מרוצה מהדירה החדשה."
+    }
+  },
+  {
+    "es": "preocupado",
+    "he": "מודאג",
+    "example": {
+      "es": "Estoy preocupado por el examen.",
+      "he": "אני מודאג בגלל המבחן."
+    }
+  },
+  {
+    "es": "pibe",
+    "he": "בחור, ילד (סלנג)",
+    "gender": "m",
+    "example": {
+      "es": "Ese pibe juega muy bien al fútbol.",
+      "he": "הבחור הזה משחק כדורגל ממש טוב."
+    }
+  },
+  {
+    "es": "mina",
+    "he": "בחורה (סלנג)",
+    "gender": "f",
+    "example": {
+      "es": "Conocí a una mina muy copada.",
+      "he": "הכרתי בחורה ממש מגניבה."
+    }
+  },
+  {
+    "es": "compañero",
+    "he": "חבר לעבודה, שותף",
+    "gender": "m",
+    "example": {
+      "es": "Mi compañero de trabajo es de Rosario.",
+      "he": "החבר שלי לעבודה מרוסאריו."
+    }
+  },
+  {
+    "es": "jefe",
+    "he": "בוס",
+    "gender": "m",
+    "example": {
+      "es": "Mi jefe es bastante buena onda.",
+      "he": "הבוס שלי די נחמד."
+    }
+  },
+  {
+    "es": "novio",
+    "he": "חבר (בן זוג)",
+    "gender": "m",
+    "example": {
+      "es": "Mi novio es uruguayo.",
+      "he": "החבר שלי אורוגוואי."
+    }
+  },
+  {
+    "es": "joven",
+    "he": "צעיר",
+    "example": {
+      "es": "Es muy joven para ese puesto.",
+      "he": "הוא צעיר מדי לתפקיד הזה."
+    }
+  },
+  {
+    "es": "alto",
+    "he": "גבוה",
+    "example": {
+      "es": "Mi primo es altísimo.",
+      "he": "בן הדוד שלי ממש גבוה."
+    }
+  },
+  {
+    "es": "parecido",
+    "he": "דומה",
+    "example": {
+      "es": "Sos muy parecido a tu papá.",
+      "he": "אתה מאוד דומה לאבא שלך."
+    }
+  }
+]
